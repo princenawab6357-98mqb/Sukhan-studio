@@ -1,247 +1,113 @@
-```html
-<!DOCTYPE html>
-<html lang="ur" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اردو شاعری پوسٹر میکر پرو v3.2 PRO</title>
+name: Auto-Named Android APK Builder
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
 
-  <!-- Google Fonts: Noto Nastaliq Urdu, Gulzar, Amiri, Noto Naskh Arabic, Scheherazade New -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Gulzar&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Scheherazade+New:wght@400;700&display=swap"
-    rel="stylesheet"
-  />
+jobs:
+  build:
+    runs-on: ubuntu-latest
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            gold: {
-              300: '#f7d97e',
-              400: '#f5c542',
-              500: '#d4af37',
-              600: '#b38b22',
-            },
-          },
-          fontFamily: {
-            ui: ["'Noto Naskh Arabic'", "'Noto Nastaliq Urdu'", 'serif'],
-            nastaliq: ["'Noto Nastaliq Urdu'", 'serif'],
-          },
-        },
-      },
-    };
-  </script>
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-  <style>
-    body {
-      font-family: 'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif;
-      background-color: #070b14;
-      color: #e2e8f0;
-    }
+      - name: Auto-Unzip & Extract Name from ZIP
+        run: |
+          python3 - << 'EOF'
+          import glob, os, re, subprocess
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0f172a;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #334155;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #d4af37;
-    }
+          zips = sorted(glob.glob("*.zip"))
+          env_file = os.environ["GITHUB_ENV"]
 
-    /* Custom Range Sliders */
-    input[type='range'] {
-      -webkit-appearance: none;
-      appearance: none;
-      background: #1e293b;
-      height: 6px;
-      border-radius: 9999px;
-      outline: none;
-    }
-    input[type='range']::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 17px;
-      height: 17px;
-      border-radius: 50%;
-      background: #f5c542;
-      border: 2px solid #0f172a;
-      cursor: pointer;
-      box-shadow: 0 0 8px rgba(245, 197, 66, 0.5);
-      transition: transform 0.15s ease;
-    }
-    input[type='range']::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
-    }
+          if zips:
+              zip_file = zips[0]
+              print(f"ZIP file found: {zip_file}")
+              subprocess.run(["unzip", "-o", zip_file], check=True)
 
-    /* Color Input Styling */
-    input[type='color'] {
-      -webkit-appearance: none;
-      border: none;
-      padding: 0;
-      background: transparent;
-      cursor: pointer;
-    }
-    input[type='color']::-webkit-color-swatch-wrapper {
-      padding: 0;
-    }
-    input[type='color']::-webkit-color-swatch {
-      border: 2px solid #334155;
-      border-radius: 0.5rem;
-    }
+              base_name = os.path.splitext(os.path.basename(zip_file))[0]
+              # ایپ کے نام کے لیے - اور _ کو اسپیس میں بدلنا
+              app_name = re.sub(r'[-_]+', ' ', base_name).strip()
+              # ڈاؤن لوڈ فائل (Artifact) کے لیے محفوظ نام بنانا
+              safe_artifact = re.sub(r'[^a-zA-Z0-9._-]+', '-', base_name).strip('-')
+              if not safe_artifact:
+                  safe_artifact = "android-app"
+              artifact_name = f"{safe_artifact}-apk"
+          else:
+              print("No ZIP file found. Keeping original app name.")
+              app_name = ""
+              repo_name = os.environ.get("GITHUB_REPOSITORY", "android-app").split("/")[-1]
+              artifact_name = f"{repo_name}-apk"
 
-    /* Responsive High-DPI Canvas Preview */
-    #posterCanvas {
-      max-width: 100%;
-      max-height: 75vh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      touch-action: none;
-      user-select: none;
-      box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(212, 175, 55, 0.3);
-    }
+          with open(env_file, "a", encoding="utf-8") as f:
+              f.write(f"AUTO_APP_NAME={app_name}\n")
+              f.write(f"AUTO_ARTIFACT_NAME={artifact_name}\n")
 
-    /* Subtle dot grid behind preview */
-    .studio-stage {
-      background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
-      background-size: 20px 20px;
-    }
-  </style>
-</head>
-<body class="min-h-screen bg-[#070b14] text-slate-100 antialiased selection:bg-gold-500/30 selection:text-gold-300">
+          print(f"App Name: {app_name or '(Original)'}")
+          print(f"Artifact Name: {artifact_name}")
+          EOF
 
-  <!-- Studio Header -->
-  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#070b14]/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <div class="flex items-center gap-3">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-gold-500/40 bg-gradient-to-br from-slate-900 to-slate-800 text-gold-400 shadow-lg">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
-          </svg>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-nastaliq text-lg font-bold text-gold-400 sm:text-xl leading-relaxed">اردو شاعری پوسٹر میکر پرو</h1>
-            <span class="rounded-md border border-gold-500/40 bg-gold-500/10 px-1.5 py-0.5 font-sans text-[10px] font-bold tracking-wider text-gold-300">v3.2 PRO</span>
-          </div>
-          <p class="hidden text-xs text-slate-400 sm:block">پروفیشنل اردو کیلیگرافی، کارڈ واٹر مارک ماسک، گلاس کارڈ اور اشعار لائبریری</p>
-        </div>
-      </div>
+      - name: Locate Android Project Directory
+        run: |
+          GRADLEW_PATH=$(find . -maxdepth 3 -name "gradlew" | head -n 1)
+          if [ -z "$GRADLEW_PATH" ]; then
+            echo "Error: gradlew file not found!"
+            exit 1
+          fi
+          PROJECT_DIR=$(dirname "$GRADLEW_PATH")
+          echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
+          echo "Project found at: $PROJECT_DIR"
 
-      <!-- Quick Export Actions in Header -->
-      <div class="flex items-center gap-2">
-        <button
-          id="headerTransparentBtn"
-          type="button"
-          title="شفاف اسٹیکر ڈاؤن لوڈ"
-          class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/90 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-gold-500/60 hover:text-gold-300 active:scale-95"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
-          </svg>
-          <span class="hidden sm:inline">شفاف اسٹیکر</span>
-        </button>
+      - name: Apply Auto App Name to strings.xml
+        run: |
+          python3 - << 'EOF'
+          import os, re, glob
+          from xml.sax.saxutils import escape
 
-        <button
-          id="headerDownloadBtn"
-          type="button"
-          class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-l from-gold-400 to-gold-600 px-3.5 py-2 text-xs font-bold text-slate-950 shadow-lg shadow-gold-500/20 transition hover:brightness-110 active:scale-95 sm:text-sm"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-          </svg>
-          <span>پوسٹر ڈاؤن لوڈ</span>
-        </button>
-      </div>
-    </div>
-  </header>
+          app_name = os.environ.get("AUTO_APP_NAME", "").strip()
+          if app_name:
+              safe_name = escape(app_name).replace("'", "\\'")
+              project_dir = os.environ["PROJECT_DIR"]
+              files = glob.glob(os.path.join(project_dir, "**", "res", "values", "strings.xml"), recursive=True)
+              for path in files:
+                  with open(path, "r", encoding="utf-8") as f:
+                      content = f.read()
+                  updated = re.sub(
+                      r'(<string\s+name="app_name"[^>]*>).*?(</string>)',
+                      lambda m: m.group(1) + safe_name + m.group(2),
+                      content,
+                      flags=re.DOTALL
+                  )
+                  with open(path, "w", encoding="utf-8") as f:
+                      f.write(updated)
+                  print("Updated app_name in:", path)
+          EOF
 
-  <!-- Main Studio Workspace -->
-  <main class="mx-auto grid max-w-7xl grid-cols-1 gap-6 p-4 sm:p-6 lg:grid-cols-12 lg:items-start">
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
 
-    <!-- Controls Panel -->
-    <section class="lg:col-span-5 rounded-2xl border border-slate-800/90 bg-slate-900/75 shadow-2xl backdrop-blur-sm overflow-hidden">
+      - name: Generate Debug Keystore (if missing)
+        run: |
+          if [ ! -f "$PROJECT_DIR/debug.keystore" ]; then
+            keytool -genkey -v -keystore "$PROJECT_DIR/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
 
-      <!-- 5 Studio Tabs -->
-      <div class="grid grid-cols-5 border-b border-slate-800 bg-slate-950/70 p-1.5 gap-1" role="tablist">
-        <button
-          type="button"
-          data-tab="text"
-          class="tab-btn rounded-xl bg-gold-500/15 border border-gold-500/50 py-2.5 px-1 text-[11px] sm:text-xs font-bold text-gold-300 transition"
-        >
-          تحریر و فونٹ
-        </button>
-        <button
-          type="button"
-          data-tab="theme"
-          class="tab-btn rounded-xl border border-transparent py-2.5 px-1 text-[11px] sm:text-xs font-semibold text-slate-400 transition hover:text-slate-200"
-        >
-          تھیم و فلٹر
-        </button>
-        <button
-          type="button"
-          data-tab="style"
-          class="tab-btn rounded-xl border border-transparent py-2.5 px-1 text-[11px] sm:text-xs font-semibold text-slate-400 transition hover:text-slate-200"
-        >
-          کارڈ و فریم
-        </button>
-        <button
-          type="button"
-          data-tab="seal"
-          class="tab-btn rounded-xl border border-transparent py-2.5 px-1 text-[11px] sm:text-xs font-semibold text-slate-400 transition hover:text-slate-200"
-        >
-          واٹر مارک / مہر
-        </button>
-        <button
-          type="button"
-          data-tab="library"
-          class="tab-btn rounded-xl border border-transparent py-2.5 px-1 text-[11px] sm:text-xs font-semibold text-slate-400 transition hover:text-slate-200"
-        >
-          لائبریری و محفوظ
-        </button>
-      </div>
+      - name: Build Debug APK
+        run: |
+          cd "$PROJECT_DIR"
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
-      <!-- Tab Panels Container -->
-      <div class="p-4 sm:p-5 space-y-5 max-h-[78vh] overflow-y-auto">
-
-        <!-- ==================== TAB 1: تحریر و فونٹ ==================== -->
-        <div id="tab-text" class="tab-panel space-y-5">
-
-          <!-- Poetry Textarea -->
-          <div>
-            <div class="mb-1.5 flex items-center justify-between">
-              <label for="poetryInput" class="text-sm font-bold text-gold-300">شعر یا غزل درج کریں</label>
-              <span class="text-[11px] text-slate-400">نمایاں لفظ: <code class="rounded bg-slate-800 px-1 text-gold-400">*خواب*</code></span>
-            </div>
-            <textarea
-              id="poetryInput"
-              rows="4"
-              class="font-nastaliq w-full rounded-xl border border-slate-700 bg-slate-950/90 p-3.5 text-base leading-[2.4] text-slate-100 placeholder-slate-500 transition focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/20"
-              placeholder="یہاں اپنا شعر لکھیں..."
-            >ستاروں سے آگے *جہاں* اور بھی ہیں
-ابھی *عشق* کے امتحاں اور بھی ہیں</textarea>
-            <p class="mt-1.5 text-xs text-slate-400">
-              💡 کسی لفظ کو نمایاں کرنے کے لیے اسے ستاروں میں لکھیں، مثلاً <span class="text-gold-400 font-semibold">*خواب*</span>
-            </p>
-          </div>
-
-          <!-- Poet Name + Toggle -->
-          <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3.5 space-y-3">
-            <div class="flex items-center justify-between">
-              <label for="poetInput" class="text-sm font-bold text-gold-300">تخلص / شاعر کا نام</label>
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.AUTO_ARTIFACT_NAME }}
+          path: "**/build/outputs/apk/debug/*.apk"
+-300">تخلص / شاعر کا نام</label>
               <label class="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-300">
                 <span>دکھائیں</span>
                 <input id="showPoetToggle" type="checkbox" checked class="h-4 w-4 accent-amber-400 rounded" />
