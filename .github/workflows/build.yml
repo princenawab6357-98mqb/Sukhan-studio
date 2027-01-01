@@ -36,302 +36,45 @@ jobs:
         with:
           name: Sukhan-studio-apk
           path: "**/build/outputs/apk/debug/*.apk"
-border-slate-700 bg-slate-900 py-1.5 text-xs font-semibold text-slate-300">نیلگوں شب</button>
-              </div>
-            </div>
+name: Simple Android APK Build
 
-            <!-- Brightness, Contrast, Saturation -->
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 border-t border-slate-800 pt-3">
-              <div>
-                <div class="mb-1 flex justify-between text-[11px] text-slate-300">
-                  <label for="brightnessSlider">چمک</label>
-                  <span id="brightnessValue" class="font-sans font-bold text-gold-400">100%</span>
-                </div>
-                <input id="brightnessSlider" type="range" min="40" max="160" value="100" class="w-full" />
-              </div>
-              <div>
-                <div class="mb-1 flex justify-between text-[11px] text-slate-300">
-                  <label for="contrastSlider">کنٹراسٹ</label>
-                  <span id="contrastValue" class="font-sans font-bold text-gold-400">100%</span>
-                </div>
-                <input id="contrastSlider" type="range" min="50" max="170" value="100" class="w-full" />
-              </div>
-              <div>
-                <div class="mb-1 flex justify-between text-[11px] text-slate-300">
-                  <label for="saturateSlider">رنگینی</label>
-                  <span id="saturateValue" class="font-sans font-bold text-gold-400">100%</span>
-                </div>
-                <input id="saturateSlider" type="range" min="0" max="180" value="100" class="w-full" />
-              </div>
-            </div>
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
 
-            <!-- Blur & Dark Overlay Sliders -->
-            <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 border-t border-slate-800 pt-3">
-              <div>
-                <div class="mb-1 flex justify-between text-xs text-slate-300">
-                  <label for="blurSlider">تصویر کا دھندلاپن (Blur)</label>
-                  <span id="blurValue" class="font-sans font-bold text-gold-400">0px</span>
-                </div>
-                <input id="blurSlider" type="range" min="0" max="20" value="0" class="w-full" />
-              </div>
-              <div>
-                <div class="mb-1 flex justify-between text-xs text-slate-300">
-                  <label for="overlaySlider">گہرا اوورلے (Dark Overlay)</label>
-                  <span id="overlayValue" class="font-sans font-bold text-gold-400">40%</span>
-                </div>
-                <input id="overlaySlider" type="range" min="0" max="85" value="40" class="w-full" />
-              </div>
-            </div>
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
 
-            <!-- Vignette Toggle & Slider -->
-            <div class="border-t border-slate-800 pt-3 space-y-2">
-              <div class="flex items-center justify-between">
-                <label for="vignetteToggle" class="text-xs font-semibold text-slate-200">کناروں پر گہرا سایہ (Vignette)</label>
-                <input id="vignetteToggle" type="checkbox" checked class="h-4 w-4 accent-amber-400 rounded" />
-              </div>
-              <div class="flex items-center gap-3">
-                <input id="vignetteSlider" type="range" min="0" max="85" value="45" class="w-full" />
-                <span id="vignetteValue" class="w-9 text-left font-sans text-xs font-bold text-gold-400">45%</span>
-              </div>
-            </div>
-          </div>
-        </div>
+      - name: Unzip if needed
+        run: |
+          for z in *.zip; do
+            [ -f "$z" ] && unzip -o "$z"
+          done
 
-        <!-- ==================== TAB 3: کارڈ و فریم ==================== -->
-        <div id="tab-style" class="tab-panel hidden space-y-5">
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
 
-          <!-- Glassmorphism Card Controls -->
-          <div class="rounded-xl border border-gold-500/30 bg-slate-950/60 p-3.5 space-y-3.5">
-            <div class="flex items-center justify-between">
-              <div>
-                <h3 class="text-sm font-bold text-gold-300">گلاس مورفزم کارڈ (Glass Card)</h3>
-                <p class="text-[11px] text-slate-400">شعر کے پیچھے نیم شفاف شیشے جیسا پینل</p>
-              </div>
-              <input id="glassToggle" type="checkbox" checked class="h-4 w-4 accent-amber-400 rounded" />
-            </div>
+      - name: Build APK
+        run: |
+          GRADLEW=$(find . -maxdepth 3 -name "gradlew" | head -n 1)
+          DIR=$(dirname "$GRADLEW")
+          cd "$DIR"
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div>
-                <div class="mb-1 flex justify-between text-xs text-slate-300">
-                  <label for="glassOpacitySlider">کارڈ کی شفافیت</label>
-                  <span id="glassOpacityValue" class="font-sans font-bold text-gold-400">28%</span>
-                </div>
-                <input id="glassOpacitySlider" type="range" min="5" max="80" value="28" class="w-full" />
-              </div>
-              <div>
-                <div class="mb-1 flex justify-between text-xs text-slate-300">
-                  <label for="glassBlurSlider">شیشے کا دھندلاپن</label>
-                  <span id="glassBlurValue" class="font-sans font-bold text-gold-400">14px</span>
-                </div>
-                <input id="glassBlurSlider" type="range" min="0" max="30" value="14" class="w-full" />
-              </div>
-              <div>
-                <div class="mb-1 flex justify-between text-xs text-slate-300">
-                  <label for="glassRadiusSlider">کونوں کی گولائی</label>
-                  <span id="glassRadiusValue" class="font-sans font-bold text-gold-400">28px</span>
-                </div>
-                <input id="glassRadiusSlider" type="range" min="0" max="70" value="28" class="w-full" />
-              </div>
-              <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2">
-                <label for="glassBorderToggle" class="text-xs font-semibold text-slate-300">سنہری بارڈر چمک</label>
-                <input id="glassBorderToggle" type="checkbox" checked class="h-4 w-4 accent-amber-400 rounded" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Text Shadow / Glow -->
-          <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3.5 space-y-3">
-            <h3 class="text-sm font-bold text-gold-300">تحریر کا سایہ اور چمک (Shadow / Glow)</h3>
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 items-center">
-              <div>
-                <div class="mb-1 flex justify-between text-xs text-slate-300">
-                  <label for="shadowBlurSlider">سائے کی شدت</label>
-                  <span id="shadowBlurValue" class="font-sans font-bold text-gold-400">12px</span>
-                </div>
-                <input id="shadowBlurSlider" type="range" min="0" max="35" value="12" class="w-full" />
-              </div>
-              <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2">
-                <label for="shadowColorPicker" class="text-xs font-semibold text-slate-300">سائے / چمک کا رنگ</label>
-                <input id="shadowColorPicker" type="color" value="#000000" class="h-7 w-9" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Frame / Border Styles -->
-          <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3.5 space-y-3">
-            <label for="frameSelect" class="block text-sm font-bold text-gold-300">فریم اور بارڈر اسٹائل</label>
-            <select
-              id="frameSelect"
-              class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 focus:border-gold-500 focus:outline-none"
-            >
-              <option value="none">کوئی نہیں (None)</option>
-              <option value="minimal">سادہ باریک (Minimal)</option>
-              <option value="royal">دوہرا شاہی بارڈر (Double Royal Frame)</option>
-              <option value="corners" selected>کونے کے نقش (Corner Ornaments)</option>
-            </select>
-          </div>
-
-          <!-- Ornamental Dividers -->
-          <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3.5 space-y-3">
-            <div class="flex items-center justify-between">
-              <label for="dividerToggle" class="text-sm font-bold text-gold-300">ادبی لکیریں (Ornamental Dividers)</label>
-              <input id="dividerToggle" type="checkbox" checked class="h-4 w-4 accent-amber-400 rounded" />
-            </div>
-            <select
-              id="dividerSelect"
-              class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 focus:border-gold-500 focus:outline-none"
-            >
-              <option value="diamond" selected>کلاسیکی ہیرے والی لکیر (Classic Diamond)</option>
-              <option value="crescent">ہلال اور ستارہ (Crescent & Star)</option>
-              <option value="floral">پھول دار بیل (Floral Filigree)</option>
-            </select>
-          </div>
-
-          <!-- Export Section -->
-          <div class="space-y-3 pt-1">
-            <button
-              id="downloadBtn"
-              type="button"
-              class="flex w-full items-center justify-center gap-2.5 rounded-xl bg-gradient-to-l from-gold-400 via-gold-500 to-gold-600 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-xl shadow-gold-500/20 transition hover:brightness-110 active:scale-[0.99]"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-              </svg>
-              <span>ہائی ریزولوشن پوسٹر ڈاؤن لوڈ (PNG)</span>
-            </button>
-
-            <button
-              id="transparentBtn"
-              type="button"
-              class="flex w-full items-center justify-center gap-2.5 rounded-xl border border-gold-500/50 bg-slate-900 px-5 py-3 text-sm font-bold text-gold-300 transition hover:bg-gold-500/10 active:scale-[0.99]"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
-              </svg>
-              <span>شفاف اسٹیکر ڈاؤن لوڈ (Transparent PNG)</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- ==================== TAB 4: واٹر مارک / مہر (Editable + Center + Opacity) ==================== -->
-        <div id="tab-seal" class="tab-panel hidden space-y-5">
-
-          <!-- Watermark Enable Toggle -->
-          <div class="rounded-xl border border-gold-500/40 bg-slate-950/60 p-3.5 flex items-center justify-between">
-            <div>
-              <h3 class="text-sm font-bold text-gold-300">واٹر مارک / کارڈ سطحی ماسک</h3>
-              <p class="text-[11px] text-slate-400">گلاس کارڈ کے اوپر ابھرا ہوا ماسک (کینوس پر ڈریگ بھی کر سکتے ہیں)</p>
-            </div>
-            <input id="sealToggle" type="checkbox" checked class="h-4 w-4 accent-amber-400 rounded" />
-          </div>
-
-          <!-- Dedicated Watermark Opacity Control + Quick Presets -->
-          <div class="rounded-xl border border-gold-500/35 bg-slate-950/70 p-3.5 space-y-3">
-            <div class="flex items-center justify-between">
-              <label for="sealOpacitySlider" class="text-xs font-bold text-gold-300">واٹر مارک کی شفافیت (Watermark Opacity)</label>
-              <span id="sealOpacityValue" class="rounded-md bg-gold-500/15 px-2 py-0.5 font-sans text-xs font-bold text-gold-300">32%</span>
-            </div>
-            <input id="sealOpacitySlider" type="range" min="5" max="100" value="32" class="w-full" />
-            <div class="grid grid-cols-5 gap-1.5" id="opacityPresetGroup">
-              <button type="button" data-opacity="15" class="opacity-preset-btn rounded-lg border border-slate-700 bg-slate-900 py-1.5 font-sans text-[11px] font-semibold text-slate-300 hover:border-gold-500/50">15%</button>
-              <button type="button" data-opacity="32" class="opacity-preset-btn rounded-lg border border-gold-500 bg-gold-500/20 py-1.5 font-sans text-[11px] font-bold text-gold-300">32%</button>
-              <button type="button" data-opacity="50" class="opacity-preset-btn rounded-lg border border-slate-700 bg-slate-900 py-1.5 font-sans text-[11px] font-semibold text-slate-300 hover:border-gold-500/50">50%</button>
-              <button type="button" data-opacity="75" class="opacity-preset-btn rounded-lg border border-slate-700 bg-slate-900 py-1.5 font-sans text-[11px] font-semibold text-slate-300 hover:border-gold-500/50">75%</button>
-              <button type="button" data-opacity="100" class="opacity-preset-btn rounded-lg border border-slate-700 bg-slate-900 py-1.5 font-sans text-[11px] font-semibold text-slate-300 hover:border-gold-500/50">100%</button>
-            </div>
-          </div>
-
-          <!-- Watermark Mask Mode & Clipping Controls -->
-          <div class="rounded-xl border border-gold-500/35 bg-slate-950/65 p-3.5 space-y-3">
-            <div>
-              <label for="sealMaskModeSelect" class="mb-1 block text-xs font-bold text-gold-300">ماسک بلینڈ موڈ (Watermark Mask Mode)</label>
-              <select
-                id="sealMaskModeSelect"
-                class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 focus:border-gold-500 focus:outline-none"
-              >
-                <option value="luminous" selected>روشن ابھرا ہوا ماسک (Luminous Embossed Mask)</option>
-                <option value="screen">اسکرین لائٹ ماسک (Screen Light Mask)</option>
-                <option value="overlay">نرم انضمام ماسک (Soft Overlay Mask)</option>
-                <option value="normal">خالص مہر (Crisp Stamp)</option>
-              </select>
-            </div>
-
-            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 pt-1">
-              <label class="flex cursor-pointer items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-[11px] font-semibold text-slate-200">
-                <span>کارڈ کے اندر ماسک کلپ کریں</span>
-                <input id="sealClipToCardToggle" type="checkbox" checked class="h-4 w-4 accent-amber-400 rounded" />
-              </label>
-              <label class="flex cursor-pointer items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-[11px] font-semibold text-slate-200">
-                <span>تحریر کے اوپر رکھیں</span>
-                <input id="sealAboveTextToggle" type="checkbox" class="h-4 w-4 accent-amber-400 rounded" />
-              </label>
-            </div>
-          </div>
-
-          <!-- Watermark Position Controls (Primary Center-of-Frame Button + Corner Presets) -->
-          <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3.5 space-y-2.5">
-            <label class="block text-xs font-bold text-gold-300">واٹر مارک کی پوزیشن</label>
-
-            <!-- Primary Center of Frame Button -->
-            <button
-              type="button"
-              data-pos="center"
-              class="seal-pos-btn flex w-full items-center justify-center gap-2 rounded-xl border border-gold-500 bg-gold-500/20 py-2.5 text-xs font-bold text-gold-300 shadow transition hover:bg-gold-500/30"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-              </svg>
-              <span>فریم کے بیچ میں سیٹ کریں (Center of Frame)</span>
-            </button>
-
-            <div class="grid grid-cols-3 gap-2" id="sealPosGroup">
-              <button type="button" data-pos="bottom-left" class="seal-pos-btn rounded-xl border border-slate-700 bg-slate-950/60 py-2 text-xs font-semibold text-slate-300 hover:border-slate-500">نیچے بائیں</button>
-              <button type="button" data-pos="bottom-center" class="seal-pos-btn rounded-xl border border-slate-700 bg-slate-950/60 py-2 text-xs font-semibold text-slate-300 hover:border-slate-500">نیچے درمیان</button>
-              <button type="button" data-pos="bottom-right" class="seal-pos-btn rounded-xl border border-slate-700 bg-slate-950/60 py-2 text-xs font-semibold text-slate-300 hover:border-slate-500">نیچے دائیں</button>
-              <button type="button" data-pos="top-left" class="seal-pos-btn rounded-xl border border-slate-700 bg-slate-950/60 py-2 text-xs font-semibold text-slate-300 hover:border-slate-500">اوپر بائیں</button>
-              <button type="button" data-pos="top-center" class="seal-pos-btn rounded-xl border border-slate-700 bg-slate-950/60 py-2 text-xs font-semibold text-slate-300 hover:border-slate-500">اوپر درمیان</button>
-              <button type="button" data-pos="top-right" class="seal-pos-btn rounded-xl border border-slate-700 bg-slate-950/60 py-2 text-xs font-semibold text-slate-300 hover:border-slate-500">اوپر دائیں</button>
-            </div>
-          </div>
-
-          <!-- Editable Watermark Text, Font, Size & Style -->
-          <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3.5 space-y-3">
-            <label class="block text-xs font-bold text-gold-300">ایڈیٹیبل واٹر مارک متن اور ڈیزائن</label>
-
-            <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              <div>
-                <label for="sealUrduInput" class="mb-1 block text-[11px] text-slate-400">مرکزی اردو متن / نام</label>
-                <input
-                  id="sealUrduInput"
-                  type="text"
-                  value="م ق بدر"
-                  class="font-nastaliq w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-slate-100 focus:border-gold-500 focus:outline-none"
-                  placeholder="اردو واٹر مارک..."
-                />
-              </div>
-              <div>
-                <label for="sealEngInput" class="mb-1 block text-[11px] text-slate-400">ذیلی متن (اختیاری)</label>
-                <input
-                  id="sealEngInput"
-                  type="text"
-                  dir="ltr"
-                  value="M Q BADR"
-                  class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 font-sans text-xs tracking-widest text-slate-100 focus:border-gold-500 focus:outline-none"
-                  placeholder="M Q BADR"
-                />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              <div>
-                <label for="sealStyleSelect" class="mb-1 block text-[11px] text-slate-400">واٹر مارک اسٹائل</label>
-                <select
-                  id="sealStyleSelect"
-                  class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 focus:border-gold-500 focus:outline-none"
-                >
-                  <option value="double-ring" selected>دوہرا شاہی دائرہ (Royal Double Seal)</option>
-                  <option value="starry-halo">ستاروں والا ہالہ (Starry Halo Seal)</option>
-                  <option value="minimal-stamp">سادہ کلاسک مہر (Minimal Stamp)</option>
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sukhan-studio-apk
+          path: "**/build/outputs/apk/debug/*.apk"
+amp)</option>
                   <option value="text-only">صرف تحریری واٹر مارک (Clean Text)</option>
                 </select>
               </div>
