@@ -1,0 +1,2176 @@
+```html
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اردو شاعری پوسٹر میکر پرو v3.2 PRO</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Noto Nastaliq Urdu, Gulzar, Amiri, Noto Naskh Arabic, Scheherazade New -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Gulzar&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Scheherazade+New:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              300: '#f7d97e',
+              400: '#f5c542',
+              500: '#d4af37',
+              600: '#b38b22',
+            },
+          },
+          fontFamily: {
+            ui: ["'Noto Naskh Arabic'", "'Noto Nastaliq Urdu'", 'serif'],
+            nastaliq: ["'Noto Nastaliq Urdu'", 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Noto Naskh Arabic', 'Noto Nastaliq Urdu', serif;
+      background-color: #070b14;
+      color: #e2e8f0;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4af37;
+    }
+
+    /* Custom Range Sliders */
+    input[type='range'] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #1e293b;
+      height: 6px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type='range']::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #f5c542;
+      border: 2px solid #0f172a;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(245, 197, 66, 0.5);
+      transition: transform 0.15s ease;
+    }
+    input[type='range']::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* Color Input Styling */
+    input[type='color'] {
+      -webkit-appearance: none;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type='color']::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    input[type='color']::-webkit-color-swatch {
+      border: 2px solid #334155;
+      border-radius: 0.5rem;
+    }
+
+    /* Responsive High-DPI Canvas Preview */
+    #posterCanvas {
+      max-width: 100%;
+      max-height: 75vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      touch-action: none;
+      user-select: none;
+      box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(212, 175, 55, 0.3);
+    }
+
+    /* Subtle dot grid behind preview */
+    .studio-stage {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#070b14] text-slate-100 antialiased selection:bg-gold-500/30 selection:text-gold-300">
+
+  <!-- Studio Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#070b14]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-gold-500/40 bg-gradient-to-br from-slate-900 to-slate-800 text-gold-400 shadow-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-nastaliq text-lg font-bold text-gold-400 sm:text-xl leading-relaxed">اردو شاعری پوسٹر میکر پرو</h1>
+            <span class="rounded-md border border-gold-500/40 bg-gold-500/10 px-1.5 py-0.5 font-sans text-[10px] font-bold tracking-wider text-gold-300">v3.2 PRO</span>
+          </div>
+          <p class="hidden text-xs text-slate-400 sm:block">پروفیشنل اردو کیلیگرافی، کارڈ واٹر مارک ماسک، گلاس کارڈ اور اشعار لائبریری</p>
+        </div>
+      </div>
+
+      <!-- Quick Export Actions in Header -->
+      <div class="flex items-center gap-2">
+        <button
+          id="headerTransparentBtn"
+          type="button"
+          title="شفاف اسٹیکر ڈاؤن لوڈ"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/90 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-gold-500/60 hover:text-gold-300 active:scale-95"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+          </svg>
+          <span class="hidden sm:inline">شفاف اسٹیکر</span>
+        </button>
+
+        <button
+          id="headerDownloadBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-l from-gold-400 to-gold-600 px-3.5 py-2 text-xs font-bold text-slate-950 shadow-lg shadow-gold-500/20 transition hover:brightness-110 active:scale-95 sm:text-sm"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          <span>پوسٹر ڈاؤن لوڈ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Studio Workspace -->
+  <main class="mx-auto grid max-w-7xl grid-cols-1 gap-6 p-4 sm:p-6 lg:grid-cols-12 lg:items-start">
+
+    <!-- Controls Panel -->
+    <section class="lg:col-span-5 rounded-2xl border border-slate-800/90 bg-slate-900/75 shadow-2xl backdrop-blur-sm overflow-hidden">
+
+      <!-- 5 Studio Tabs -->
+      <div class="grid grid-cols-5 border-b border-slate-800 bg-slate-950/70 p-1.5 gap-1" role="tablist">
+        <button
+          type="button"
+          data-tab="text"
+          class="tab-btn rounded-xl bg-gold-500/15 border border-gold-500/50 py-2.5 px-1 text-[11px] sm:text-xs font-bold text-gold-300 transition"
+        >
+          تحریر و فونٹ
+        </button>
+        <button
+          type="button"
+          data-tab="theme"
+          class="tab-btn rounded-xl border border-transparent py-2.5 px-1 text-[11px] sm:text-xs font-semibold text-slate-400 transition hover:text-slate-200"
+        >
+          تھیم و فلٹر
+        </button>
+        <button
+          type="button"
+          data-tab="style"
+          class="tab-btn rounded-xl border border-transparent py-2.5 px-1 text-[11px] sm:text-xs font-semibold text-slate-400 transition hover:text-slate-200"
+        >
+          کارڈ و فریم
+        </button>
+        <button
+          type="button"
+          data-tab="seal"
+          class="tab-btn rounded-xl border border-transparent py-2.5 px-1 text-[11px] sm:text-xs font-semibold text-slate-400 transition hover:text-slate-200"
+        >
+          واٹر مارک / مہر
+        </button>
+        <button
+          type="button"
+          data-tab="library"
+          class="tab-btn rounded-xl border border-transparent py-2.5 px-1 text-[11px] sm:text-xs font-semibold text-slate-400 transition hover:text-slate-200"
+        >
+          لائبریری و محفوظ
+        </button>
+      </div>
+
+      <!-- Tab Panels Container -->
+      <div class="p-4 sm:p-5 space-y-5 max-h-[78vh] overflow-y-auto">
+
+        <!-- ==================== TAB 1: تحریر و فونٹ ==================== -->
+        <div id="tab-text" class="tab-panel space-y-5">
+
+          <!-- Poetry Textarea -->
+          <div>
+            <div class="mb-1.5 flex items-center justify-between">
+              <label for="poetryInput" class="text-sm font-bold text-gold-300">شعر یا غزل درج کریں</label>
+              <span class="text-[11px] text-slate-400">نمایاں لفظ: <code class="rounded bg-slate-800 px-1 text-gold-400">*خواب*</code></span>
+            </div>
+            <textarea
+              id="poetryInput"
+              rows="4"
+              class="font-nastaliq w-full rounded-xl border border-slate-700 bg-slate-950/90 p-3.5 text-base leading-[2.4] text-slate-100 placeholder-slate-500 transition focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/20"
+              placeholder="یہاں اپنا شعر لکھیں..."
+            >ستاروں سے آگے *جہاں* اور بھی ہیں
+ابھی *عشق* کے امتحاں اور بھی ہیں</textarea>
+            <p class="mt-1.5 text-xs text-slate-400">
+              💡 کسی لفظ کو نمایاں کرنے کے لیے اسے ستاروں میں لکھیں، مثلاً <span class="text-gold-400 font-semibold">*خواب*</span>
+            </p>
+          </div>
+
+          <!-- Poet Name + Toggle -->
+          <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <label for="poetInput" class="text-sm font-bold text-gold-300">تخلص / شاعر کا نام</label>
+              <label class="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-300">
+                <span>دکھائیں</span>
+                <input id="showPoetToggle" type="checkbox" checked class="h-4 w-4 accent-amber-400 rounded" />
+              </label>
+            </div>
+            <input
+              id="poetInput"
+              type="text"
+              value="م ق بَدْر"
+              class="font-nastaliq w-full rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2 text-sm leading-loose text-slate-100 placeholder-slate-500 transition focus:border-gold-500 focus:outline-none"
+              placeholder="شاعر کا نام یا تخلص..."
+            />
+          </div>
+
+          <!-- Font Selector + Custom Font Upload -->
+          <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3.5 space-y-3">
+            <label for="fontSelect" class="block text-sm font-bold text-gold-300">فونٹ کا انتخاب</label>
+            <select
+              id="fontSelect"
+              class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 transition focus:border-gold-500 focus:outline-none"
+            >
+              <option value="'Noto Nastaliq Urdu', serif" selected>نوٹو نستعلیق اردو (Noto Nastaliq)</option>
+              <option value="'Gulzar', serif">گلزار نستعلیق (Gulzar)</option>
+              <option value="'Amiri', serif">امیری نسخ (Amiri)</option>
+              <option value="'Noto Naskh Arabic', serif">نوٹو نسخ (Noto Naskh)</option>
+              <option value="'Scheherazade New', serif">شہرزاد کلاسک (Scheherazade)</option>
+            </select>
+
+            <!-- Custom .ttf / .otf / .woff Font Loader -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <label
+                for="customFontInput"
+                class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-gold-500/60 bg-gold-500/10 px-3 py-2 text-xs font-semibold text-gold-300 transition hover:bg-gold-500/20"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                </svg>
+                <span>اپنا فونٹ لوڈ کریں (.ttf / .otf / .woff)</span>
+                <input id="customFontInput" type="file" accept=".ttf,.otf,.woff,.woff2" class="hidden" />
+              </label>
+              <span id="customFontBadge" class="hidden rounded-lg bg-emerald-500/15 border border-emerald-500/40 px-2.5 py-1 text-[11px] font-semibold text-emerald-300"></span>
+            </div>
+          </div>
+
+          <!-- Colors -->
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/50 px-3.5 py-2.5">
+              <label for="textColorPicker" class="text-xs font-semibold text-slate-200">تحریر کا رنگ</label>
+              <input id="textColorPicker" type="color" value="#f8fafc" class="h-8 w-10" />
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/50 px-3.5 py-2.5">
+              <label for="accentColorPicker" class="text-xs font-semibold text-slate-200">نمایاں لفظ (*رنگ*)</label>
+              <input id="accentColorPicker" type="color" value="#f5c542" class="h-8 w-10" />
+            </div>
+          </div>
+
+          <!-- Alignment Buttons -->
+          <div>
+            <label class="mb-2 block text-xs font-bold text-gold-300">تحریر کی سیدھ (Alignment)</label>
+            <div class="grid grid-cols-3 gap-2" id="alignGroup">
+              <button type="button" data-align="right" class="align-btn rounded-xl border border-slate-700 bg-slate-950/60 py-2 text-xs font-semibold text-slate-300 hover:border-slate-500">دائیں</button>
+              <button type="button" data-align="center" class="align-btn rounded-xl border border-gold-500 bg-gold-500/15 py-2 text-xs font-bold text-gold-300">درمیان</button>
+              <button type="button" data-align="left" class="align-btn rounded-xl border border-slate-700 bg-slate-950/60 py-2 text-xs font-semibold text-slate-300 hover:border-slate-500">بائیں</button>
+            </div>
+          </div>
+
+          <!-- Typography & Position Sliders -->
+          <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3.5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-gold-300">سائز اور پوزیشن (کینوس پر ڈریگ بھی کر سکتے ہیں)</span>
+              <button
+                id="resetTextPosBtn"
+                type="button"
+                class="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1 text-[11px] font-semibold text-slate-300 hover:border-gold-500/50 hover:text-gold-300"
+              >
+                مرکز میں لائیں
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <div class="mb-1 flex justify-between text-xs text-slate-300">
+                  <label for="fontSizeSlider">فونٹ سائز</label>
+                  <span id="fontSizeValue" class="font-sans font-bold text-gold-400">56px</span>
+                </div>
+                <input id="fontSizeSlider" type="range" min="28" max="110" value="56" class="w-full" />
+              </div>
+              <div>
+                <div class="mb-1 flex justify-between text-xs text-slate-300">
+                  <label for="poetSizeSlider">تخلص کا سائز</label>
+                  <span id="poetSizeValue" class="font-sans font-bold text-gold-400">34px</span>
+                </div>
+                <input id="poetSizeSlider" type="range" min="18" max="72" value="34" class="w-full" />
+              </div>
+              <div>
+                <div class="mb-1 flex justify-between text-xs text-slate-300">
+                  <label for="lineHeightSlider">سطروں کا فاصلہ</label>
+                  <span id="lineHeightValue" class="font-sans font-bold text-gold-400">2.2</span>
+                </div>
+                <input id="lineHeightSlider" type="range" min="1.4" max="3.2" step="0.1" value="2.2" class="w-full" />
+              </div>
+              <div>
+                <div class="mb-1 flex justify-between text-xs text-slate-300">
+                  <label for="yOffsetSlider">اوپر / نیچے (Y)</label>
+                  <span id="yOffsetValue" class="font-sans font-bold text-gold-400">0px</span>
+                </div>
+                <input id="yOffsetSlider" type="range" min="-450" max="450" step="5" value="0" class="w-full" />
+              </div>
+              <div class="sm:col-span-2">
+                <div class="mb-1 flex justify-between text-xs text-slate-300">
+                  <label for="xOffsetSlider">دائیں / بائیں (X)</label>
+                  <span id="xOffsetValue" class="font-sans font-bold text-gold-400">0px</span>
+                </div>
+                <input id="xOffsetSlider" type="range" min="-400" max="400" step="5" value="0" class="w-full" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 2: تھیم و فلٹر ==================== -->
+        <div id="tab-theme" class="tab-panel hidden space-y-5">
+
+          <!-- Aspect Ratio Presets -->
+          <div>
+            <label class="mb-2 block text-sm font-bold text-gold-300">پوسٹر کا سائز / ریشو</label>
+            <div class="grid grid-cols-2 gap-2" id="ratioGroup">
+              <button type="button" data-ratio="1:1" class="ratio-btn rounded-xl border border-gold-500 bg-gold-500/15 px-3 py-2.5 text-xs font-bold text-gold-300 transition">
+                چوکور پوسٹ (1:1)
+              </button>
+              <button type="button" data-ratio="4:5" class="ratio-btn rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2.5 text-xs font-semibold text-slate-300 transition hover:border-slate-500">
+                پورٹریٹ (4:5)
+              </button>
+              <button type="button" data-ratio="9:16" class="ratio-btn rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2.5 text-xs font-semibold text-slate-300 transition hover:border-slate-500">
+                اسٹیٹس / اسٹوری (9:16)
+              </button>
+              <button type="button" data-ratio="16:9" class="ratio-btn rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2.5 text-xs font-semibold text-slate-300 transition hover:border-slate-500">
+                لینڈ اسکیپ (16:9)
+              </button>
+            </div>
+          </div>
+
+          <!-- Curated Themes -->
+          <div>
+            <label class="mb-2 block text-sm font-bold text-gold-300">تیار شدہ شاہی تھیمز</label>
+            <div id="themeGrid" class="grid grid-cols-2 gap-2.5">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Custom Background Image Upload + Filters -->
+          <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3.5 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <label class="text-sm font-bold text-gold-300">اپنی تصویر اور کلر فلٹرز</label>
+              <button
+                id="removeBgBtn"
+                type="button"
+                class="hidden rounded-lg border border-rose-500/40 bg-rose-500/10 px-2.5 py-1 text-xs font-semibold text-rose-300 transition hover:bg-rose-500/20"
+              >
+                تصویر ہٹائیں
+              </button>
+            </div>
+
+            <label
+              for="bgImageInput"
+              class="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-slate-600 bg-slate-900/70 p-4 text-center transition hover:border-gold-500/60 hover:bg-slate-900"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+              </svg>
+              <span id="bgImageLabel" class="text-xs font-semibold text-slate-300">گیلری سے تصویر منتخب کریں</span>
+              <input id="bgImageInput" type="file" accept="image/*" class="hidden" />
+            </label>
+
+            <!-- Photo Color Filter Presets -->
+            <div>
+              <label class="mb-1.5 block text-xs font-bold text-gold-300">تصویر کا کلر فلٹر (Photo Filter)</label>
+              <div class="grid grid-cols-3 gap-1.5" id="filterPresetGroup">
+                <button type="button" data-filter="none" class="filter-btn rounded-lg border border-gold-500 bg-gold-500/15 py-1.5 text-xs font-bold text-gold-300">اصل رنگ</button>
+                <button type="button" data-filter="noir" class="filter-btn rounded-lg border border-slate-700 bg-slate-900 py-1.5 text-xs font-semibold text-slate-300">بلیک اینڈ وائٹ</button>
+                <button type="button" data-filter="sepia" class="filter-btn rounded-lg border border-slate-700 bg-slate-900 py-1.5 text-xs font-semibold text-slate-300">قدیم سنہری</button>
+                <button type="button" data-filter="moody" class="filter-btn rounded-lg border border-slate-700 bg-slate-900 py-1.5 text-xs font-semibold text-slate-300">ادبی گہرا</button>
+                <button type="button" data-filter="warm" class="filter-btn rounded-lg border border-slate-700 bg-slate-900 py-1.5 text-xs font-semibold text-slate-300">گرم شفق</button>
+                <button type="button" data-filter="cool" class="filter-btn rounded-lg border border-slate-700 bg-slate-900 py-1.5 text-xs font-semibold text-slate-300">نیلگوں شب</button>
+              </div>
+            </div>
+
+            <!-- Brightness, Contrast, Saturation -->
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 border-t border-slate-800 pt-3">
+              <div>
+                <div class="mb-1 flex justify-between text-[11px] text-slate-300">
+                  <label for="brightnessSlider">چمک</label>
+                  <span id="brightnessValue" class="font-sans font-bold text-gold-400">100%</span>
+                </div>
+                <input id="brightnessSlider" type="range" min="40" max="160" value="100" class="w-full" />
+              </div>
+              <div>
+                <div class="mb-1 flex justify-between text-[11px] text-slate-300">
+                  <label for="contrastSlider">کنٹراسٹ</label>
+                  <span id="contrastValue" class="font-sans font-bold text-gold-400">100%</span>
+                </div>
+                <input id="contrastSlider" type="range" min="50" max="170" value="100" class="w-full" />
+              </div>
+              <div>
+                <div class="mb-1 flex justify-between text-[11px] text-slate-300">
+                  <label for="saturateSlider">رنگینی</label>
+                  <span id="saturateValue" class="font-sans font-bold text-gold-400">100%</span>
+                </div>
+                <input id="saturateSlider" type="range" min="0" max="180" value="100" class="w-full" />
+              </div>
+            </div>
+
+            <!-- Blur & Dark Overlay Sliders -->
+            <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 border-t border-slate-800 pt-3">
+              <div>
+                <div class="mb-1 flex justify-between text-xs text-slate-300">
+                  <label for="blurSlider">تصویر کا دھندلاپن (Blur)</label>
+                  <span id="blurValue" class="font-sans font-bold text-gold-400">0px</span>
+                </div>
+                <input id="blurSlider" type="range" min="0" max="20" value="0" class="w-full" />
+              </div>
+              <div>
+                <div class="mb-1 flex justify-between text-xs text-slate-300">
+                  <label for="overlaySlider">گہرا اوورلے (Dark Overlay)</label>
+                  <span id="overlayValue" class="font-sans font-bold text-gold-400">40%</span>
+                </div>
+                <input id="overlaySlider" type="range" min="0" max="85" value="40" class="w-full" />
+              </div>
+            </div>
+
+            <!-- Vignette Toggle & Slider -->
+            <div class="border-t border-slate-800 pt-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="vignetteToggle" class="text-xs font-semibold text-slate-200">کناروں پر گہرا سایہ (Vignette)</label>
+                <input id="vignetteToggle" type="checkbox" checked class="h-4 w-4 accent-amber-400 rounded" />
+              </div>
+              <div class="flex items-center gap-3">
+                <input id="vignetteSlider" type="range" min="0" max="85" value="45" class="w-full" />
+                <span id="vignetteValue" class="w-9 text-left font-sans text-xs font-bold text-gold-400">45%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 3: کارڈ و فریم ==================== -->
+        <div id="tab-style" class="tab-panel hidden space-y-5">
+
+          <!-- Glassmorphism Card Controls -->
+          <div class="rounded-xl border border-gold-500/30 bg-slate-950/60 p-3.5 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-gold-300">گلاس مورفزم کارڈ (Glass Card)</h3>
+                <p class="text-[11px] text-slate-400">شعر کے پیچھے نیم شفاف شیشے جیسا پینل</p>
+              </div>
+              <input id="glassToggle" type="checkbox" checked class="h-4 w-4 accent-amber-400 rounded" />
+            </div>
+
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <div class="mb-1 flex justify-between text-xs text-slate-300">
+                  <label for="glassOpacitySlider">کارڈ کی شفافیت</label>
+                  <span id="glassOpacityValue" class="font-sans font-bold text-gold-400">28%</span>
+                </div>
+                <input id="glassOpacitySlider" type="range" min="5" max="80" value="28" class="w-full" />
+              </div>
+              <div>
+                <div class="mb-1 flex justify-between text-xs text-slate-300">
+                  <label for="glassBlurSlider">شیشے کا دھندلاپن</label>
+                  <span id="glassBlurValue" class="font-sans font-bold text-gold-400">14px</span>
+                </div>
+                <input id="glassBlurSlider" type="range" min="0" max="30" value="14" class="w-full" />
+              </div>
+              <div>
+                <div class="mb-1 flex justify-between text-xs text-slate-300">
+                  <label for="glassRadiusSlider">کونوں کی گولائی</label>
+                  <span id="glassRadiusValue" class="font-sans font-bold text-gold-400">28px</span>
+                </div>
+                <input id="glassRadiusSlider" type="range" min="0" max="70" value="28" class="w-full" />
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2">
+                <label for="glassBorderToggle" class="text-xs font-semibold text-slate-300">سنہری بارڈر چمک</label>
+                <input id="glassBorderToggle" type="checkbox" checked class="h-4 w-4 accent-amber-400 rounded" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Text Shadow / Glow -->
+          <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3.5 space-y-3">
+            <h3 class="text-sm font-bold text-gold-300">تحریر کا سایہ اور چمک (Shadow / Glow)</h3>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 items-center">
+              <div>
+                <div class="mb-1 flex justify-between text-xs text-slate-300">
+                  <label for="shadowBlurSlider">سائے کی شدت</label>
+                  <span id="shadowBlurValue" class="font-sans font-bold text-gold-400">12px</span>
+                </div>
+                <input id="shadowBlurSlider" type="range" min="0" max="35" value="12" class="w-full" />
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2">
+                <label for="shadowColorPicker" class="text-xs font-semibold text-slate-300">سائے / چمک کا رنگ</label>
+                <input id="shadowColorPicker" type="color" value="#000000" class="h-7 w-9" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Frame / Border Styles -->
+          <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3.5 space-y-3">
+            <label for="frameSelect" class="block text-sm font-bold text-gold-300">فریم اور بارڈر اسٹائل</label>
+            <select
+              id="frameSelect"
+              class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 focus:border-gold-500 focus:outline-none"
+            >
+              <option value="none">کوئی نہیں (None)</option>
+              <option value="minimal">سادہ باریک (Minimal)</option>
+              <option value="royal">دوہرا شاہی بارڈر (Double Royal Frame)</option>
+              <option value="corners" selected>کونے کے نقش (Corner Ornaments)</option>
+            </select>
+          </div>
+
+          <!-- Ornamental Dividers -->
+          <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <label for="dividerToggle" class="text-sm font-bold text-gold-300">ادبی لکیریں (Ornamental Dividers)</label>
+              <input id="dividerToggle" type="checkbox" checked class="h-4 w-4 accent-amber-400 rounded" />
+            </div>
+            <select
+              id="dividerSelect"
+              class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-slate-100 focus:border-gold-500 focus:outline-none"
+            >
+              <option value="diamond" selected>کلاسیکی ہیرے والی لکیر (Classic Diamond)</option>
+              <option value="crescent">ہلال اور ستارہ (Crescent & Star)</option>
+              <option value="floral">پھول دار بیل (Floral Filigree)</option>
+            </select>
+          </div>
+
+          <!-- Export Section -->
+          <div class="space-y-3 pt-1">
+            <button
+              id="downloadBtn"
+              type="button"
+              class="flex w-full items-center justify-center gap-2.5 rounded-xl bg-gradient-to-l from-gold-400 via-gold-500 to-gold-600 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-xl shadow-gold-500/20 transition hover:brightness-110 active:scale-[0.99]"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+              <span>ہائی ریزولوشن پوسٹر ڈاؤن لوڈ (PNG)</span>
+            </button>
+
+            <button
+              id="transparentBtn"
+              type="button"
+              class="flex w-full items-center justify-center gap-2.5 rounded-xl border border-gold-500/50 bg-slate-900 px-5 py-3 text-sm font-bold text-gold-300 transition hover:bg-gold-500/10 active:scale-[0.99]"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+              </svg>
+              <span>شفاف اسٹیکر ڈاؤن لوڈ (Transparent PNG)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 4: واٹر مارک / مہر (Editable + Center + Opacity) ==================== -->
+        <div id="tab-seal" class="tab-panel hidden space-y-5">
+
+          <!-- Watermark Enable Toggle -->
+          <div class="rounded-xl border border-gold-500/40 bg-slate-950/60 p-3.5 flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-gold-300">واٹر مارک / کارڈ سطحی ماسک</h3>
+              <p class="text-[11px] text-slate-400">گلاس کارڈ کے اوپر ابھرا ہوا ماسک (کینوس پر ڈریگ بھی کر سکتے ہیں)</p>
+            </div>
+            <input id="sealToggle" type="checkbox" checked class="h-4 w-4 accent-amber-400 rounded" />
+          </div>
+
+          <!-- Dedicated Watermark Opacity Control + Quick Presets -->
+          <div class="rounded-xl border border-gold-500/35 bg-slate-950/70 p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <label for="sealOpacitySlider" class="text-xs font-bold text-gold-300">واٹر مارک کی شفافیت (Watermark Opacity)</label>
+              <span id="sealOpacityValue" class="rounded-md bg-gold-500/15 px-2 py-0.5 font-sans text-xs font-bold text-gold-300">32%</span>
+            </div>
+            <input id="sealOpacitySlider" type="range" min="5" max="100" value="32" class="w-full" />
+            <div class="grid grid-cols-5 gap-1.5" id="opacityPresetGroup">
+              <button type="button" data-opacity="15" class="opacity-preset-btn rounded-lg border border-slate-700 bg-slate-900 py-1.5 font-sans text-[11px] font-semibold text-slate-300 hover:border-gold-500/50">15%</button>
+              <button type="button" data-opacity="32" class="opacity-preset-btn rounded-lg border border-gold-500 bg-gold-500/20 py-1.5 font-sans text-[11px] font-bold text-gold-300">32%</button>
+              <button type="button" data-opacity="50" class="opacity-preset-btn rounded-lg border border-slate-700 bg-slate-900 py-1.5 font-sans text-[11px] font-semibold text-slate-300 hover:border-gold-500/50">50%</button>
+              <button type="button" data-opacity="75" class="opacity-preset-btn rounded-lg border border-slate-700 bg-slate-900 py-1.5 font-sans text-[11px] font-semibold text-slate-300 hover:border-gold-500/50">75%</button>
+              <button type="button" data-opacity="100" class="opacity-preset-btn rounded-lg border border-slate-700 bg-slate-900 py-1.5 font-sans text-[11px] font-semibold text-slate-300 hover:border-gold-500/50">100%</button>
+            </div>
+          </div>
+
+          <!-- Watermark Mask Mode & Clipping Controls -->
+          <div class="rounded-xl border border-gold-500/35 bg-slate-950/65 p-3.5 space-y-3">
+            <div>
+              <label for="sealMaskModeSelect" class="mb-1 block text-xs font-bold text-gold-300">ماسک بلینڈ موڈ (Watermark Mask Mode)</label>
+              <select
+                id="sealMaskModeSelect"
+                class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 focus:border-gold-500 focus:outline-none"
+              >
+                <option value="luminous" selected>روشن ابھرا ہوا ماسک (Luminous Embossed Mask)</option>
+                <option value="screen">اسکرین لائٹ ماسک (Screen Light Mask)</option>
+                <option value="overlay">نرم انضمام ماسک (Soft Overlay Mask)</option>
+                <option value="normal">خالص مہر (Crisp Stamp)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 pt-1">
+              <label class="flex cursor-pointer items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-[11px] font-semibold text-slate-200">
+                <span>کارڈ کے اندر ماسک کلپ کریں</span>
+                <input id="sealClipToCardToggle" type="checkbox" checked class="h-4 w-4 accent-amber-400 rounded" />
+              </label>
+              <label class="flex cursor-pointer items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2 text-[11px] font-semibold text-slate-200">
+                <span>تحریر کے اوپر رکھیں</span>
+                <input id="sealAboveTextToggle" type="checkbox" class="h-4 w-4 accent-amber-400 rounded" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Watermark Position Controls (Primary Center-of-Frame Button + Corner Presets) -->
+          <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3.5 space-y-2.5">
+            <label class="block text-xs font-bold text-gold-300">واٹر مارک کی پوزیشن</label>
+
+            <!-- Primary Center of Frame Button -->
+            <button
+              type="button"
+              data-pos="center"
+              class="seal-pos-btn flex w-full items-center justify-center gap-2 rounded-xl border border-gold-500 bg-gold-500/20 py-2.5 text-xs font-bold text-gold-300 shadow transition hover:bg-gold-500/30"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              <span>فریم کے بیچ میں سیٹ کریں (Center of Frame)</span>
+            </button>
+
+            <div class="grid grid-cols-3 gap-2" id="sealPosGroup">
+              <button type="button" data-pos="bottom-left" class="seal-pos-btn rounded-xl border border-slate-700 bg-slate-950/60 py-2 text-xs font-semibold text-slate-300 hover:border-slate-500">نیچے بائیں</button>
+              <button type="button" data-pos="bottom-center" class="seal-pos-btn rounded-xl border border-slate-700 bg-slate-950/60 py-2 text-xs font-semibold text-slate-300 hover:border-slate-500">نیچے درمیان</button>
+              <button type="button" data-pos="bottom-right" class="seal-pos-btn rounded-xl border border-slate-700 bg-slate-950/60 py-2 text-xs font-semibold text-slate-300 hover:border-slate-500">نیچے دائیں</button>
+              <button type="button" data-pos="top-left" class="seal-pos-btn rounded-xl border border-slate-700 bg-slate-950/60 py-2 text-xs font-semibold text-slate-300 hover:border-slate-500">اوپر بائیں</button>
+              <button type="button" data-pos="top-center" class="seal-pos-btn rounded-xl border border-slate-700 bg-slate-950/60 py-2 text-xs font-semibold text-slate-300 hover:border-slate-500">اوپر درمیان</button>
+              <button type="button" data-pos="top-right" class="seal-pos-btn rounded-xl border border-slate-700 bg-slate-950/60 py-2 text-xs font-semibold text-slate-300 hover:border-slate-500">اوپر دائیں</button>
+            </div>
+          </div>
+
+          <!-- Editable Watermark Text, Font, Size & Style -->
+          <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3.5 space-y-3">
+            <label class="block text-xs font-bold text-gold-300">ایڈیٹیبل واٹر مارک متن اور ڈیزائن</label>
+
+            <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div>
+                <label for="sealUrduInput" class="mb-1 block text-[11px] text-slate-400">مرکزی اردو متن / نام</label>
+                <input
+                  id="sealUrduInput"
+                  type="text"
+                  value="م ق بدر"
+                  class="font-nastaliq w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-slate-100 focus:border-gold-500 focus:outline-none"
+                  placeholder="اردو واٹر مارک..."
+                />
+              </div>
+              <div>
+                <label for="sealEngInput" class="mb-1 block text-[11px] text-slate-400">ذیلی متن (اختیاری)</label>
+                <input
+                  id="sealEngInput"
+                  type="text"
+                  dir="ltr"
+                  value="M Q BADR"
+                  class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 font-sans text-xs tracking-widest text-slate-100 focus:border-gold-500 focus:outline-none"
+                  placeholder="M Q BADR"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div>
+                <label for="sealStyleSelect" class="mb-1 block text-[11px] text-slate-400">واٹر مارک اسٹائل</label>
+                <select
+                  id="sealStyleSelect"
+                  class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 focus:border-gold-500 focus:outline-none"
+                >
+                  <option value="double-ring" selected>دوہرا شاہی دائرہ (Royal Double Seal)</option>
+                  <option value="starry-halo">ستاروں والا ہالہ (Starry Halo Seal)</option>
+                  <option value="minimal-stamp">سادہ کلاسک مہر (Minimal Stamp)</option>
+                  <option value="text-only">صرف تحریری واٹر مارک (Clean Text)</option>
+                </select>
+              </div>
+              <div>
+                <label for="sealFontSelect" class="mb-1 block text-[11px] text-slate-400">واٹر مارک فونٹ</label>
+                <select
+                  id="sealFontSelect"
+                  class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 focus:border-gold-500 focus:outline-none"
+                >
+                  <option value="inherit" selected>پوسٹر والا فونٹ (Match Poster)</option>
+                  <option value="'Noto Nastaliq Urdu', serif">نوٹو نستعلیق اردو</option>
+                  <option value="'Gulzar', serif">گلزار نستعلیق</option>
+                  <option value="'Amiri', serif">امیری نسخ</option>
+                  <option value="'Scheherazade New', serif">شہرزاد کلاسک</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Seal Size, Text Scale & Color -->
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 pt-1">
+              <div>
+                <div class="mb-1 flex justify-between text-xs text-slate-300">
+                  <label for="sealSizeSlider">واٹر مارک کا مجموعی سائز</label>
+                  <span id="sealSizeValue" class="font-sans font-bold text-gold-400">270px</span>
+                </div>
+                <input id="sealSizeSlider" type="range" min="100" max="500" value="270" class="w-full" />
+              </div>
+              <div>
+                <div class="mb-1 flex justify-between text-xs text-slate-300">
+                  <label for="sealTextScaleSlider">اندرونی متن کا سائز</label>
+                  <span id="sealTextScaleValue" class="font-sans font-bold text-gold-400">100%</span>
+                </div>
+                <input id="sealTextScaleSlider" type="range" min="60" max="150" value="100" class="w-full" />
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-slate-800 pt-2.5">
+              <label for="sealColorPicker" class="text-xs font-semibold text-slate-200">واٹر مارک کا رنگ</label>
+              <input id="sealColorPicker" type="color" value="#f5c542" class="h-8 w-10" />
+            </div>
+          </div>
+
+          <!-- Curved Circular Perimeter Text Controls -->
+          <div class="rounded-xl border border-gold-500/30 bg-slate-950/60 p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="text-xs font-bold text-gold-300">گولائی میں گھومتی عبارت (Curved Text)</h4>
+                <p class="text-[11px] text-slate-400">دائرے کے گرد گول گھومتا ہوا ایڈیٹیبل متن</p>
+              </div>
+              <input id="sealCurvedToggle" type="checkbox" checked class="h-4 w-4 accent-amber-400 rounded" />
+            </div>
+
+            <div>
+              <label for="sealCurvedInput" class="mb-1 block text-[11px] text-slate-400">گول دائرے کا متن (اردو یا انگریزی)</label>
+              <input
+                id="sealCurvedInput"
+                type="text"
+                value="• دیوانِ م ق بدر • کلامِ شاعری •"
+                class="font-nastaliq w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-100 focus:border-gold-500 focus:outline-none"
+                placeholder="گول دائرے کی عبارت درج کریں..."
+              />
+            </div>
+
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <div class="mb-1 flex justify-between text-[11px] text-slate-300">
+                  <label for="sealCurvedSizeSlider">گول متن کا سائز</label>
+                  <span id="sealCurvedSizeValue" class="font-sans font-bold text-gold-400">12px</span>
+                </div>
+                <input id="sealCurvedSizeSlider" type="range" min="7" max="24" value="12" class="w-full" />
+              </div>
+              <div>
+                <div class="mb-1 flex justify-between text-[11px] text-slate-300">
+                  <label for="sealCurvedAngleSlider">گھماؤ / زاویہ (Rotation)</label>
+                  <span id="sealCurvedAngleValue" class="font-sans font-bold text-gold-400">0°</span>
+                </div>
+                <input id="sealCurvedAngleSlider" type="range" min="0" max="360" value="0" class="w-full" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom PNG Logo Upload -->
+          <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-gold-300">یا اپنا لوگو / PNG واٹر مارک اپلوڈ کریں</span>
+              <button
+                id="removeSealLogoBtn"
+                type="button"
+                class="hidden rounded-lg border border-rose-500/40 bg-rose-500/10 px-2 py-0.5 text-[11px] font-semibold text-rose-300"
+              >
+                لوگو ہٹائیں
+              </button>
+            </div>
+            <label
+              for="sealLogoInput"
+              class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-slate-600 bg-slate-900/70 px-3 py-2.5 text-xs font-semibold text-slate-300 transition hover:border-gold-500/60"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+              </svg>
+              <span id="sealLogoLabel">شفاف لوگو تصویر منتخب کریں (PNG)</span>
+              <input id="sealLogoInput" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+
+        </div>
+
+        <!-- ==================== TAB 5: اشعار لائبریری و محفوظ پری سیٹس ==================== -->
+        <div id="tab-library" class="tab-panel hidden space-y-5">
+
+          <!-- One-Click Complete Style Presets -->
+          <div class="rounded-xl border border-gold-500/35 bg-slate-950/60 p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-gold-300">ون کلک مکمل اسٹائل پری سیٹس</h3>
+                <p class="text-[11px] text-slate-400">ایک کلک میں پورا تھیم، فریم، فونٹ اور گلاس کارڈ بدلیں</p>
+              </div>
+              <span class="rounded-md bg-gold-500/15 px-2 py-0.5 text-[10px] font-bold text-gold-300">4 انداز</span>
+            </div>
+            <div id="oneClickLookGrid" class="grid grid-cols-2 gap-2.5">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Save / Load Custom Style Presets (localStorage) -->
+          <div class="rounded-xl border border-emerald-500/35 bg-slate-950/70 p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-emerald-300">محفوظ اسٹائل پری سیٹس</h3>
+                <p class="text-[11px] text-slate-400">اپنا مکمل ڈیزائن محفوظ کریں یا دوبارہ لوڈ کریں</p>
+              </div>
+              <button
+                id="resetAllDefaultBtn"
+                type="button"
+                class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition hover:border-amber-400/50 hover:text-amber-300"
+              >
+                ڈیفالٹ پر واپس لائیں
+              </button>
+            </div>
+
+            <div class="flex gap-2">
+              <input
+                id="presetNameInput"
+                type="text"
+                placeholder="پری سیٹ کا نام لکھیں (مثلاً: میرا مرکزی واٹر مارک)"
+                class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-gold-500 focus:outline-none"
+              />
+              <button
+                id="savePresetBtn"
+                type="button"
+                class="shrink-0 rounded-xl bg-gradient-to-l from-gold-400 to-gold-600 px-4 py-2 text-xs font-bold text-slate-950 shadow transition hover:brightness-110 active:scale-95"
+              >
+                محفوظ کریں
+              </button>
+            </div>
+
+            <div id="savedPresetsList" class="space-y-2 max-h-44 overflow-y-auto pt-1">
+              <!-- Populated via JS from localStorage -->
+            </div>
+          </div>
+
+          <!-- Curated Urdu Poetry Library -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-gold-300">منتخب اردو اشعار کی لائبریری</h3>
+              <span id="poetryCountBadge" class="text-[11px] text-slate-400"></span>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div id="poetryCategoryBar" class="flex flex-wrap gap-1.5">
+              <!-- Populated via JS -->
+            </div>
+
+            <!-- Poetry Cards List -->
+            <div id="poetryLibraryList" class="space-y-2.5">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Live High-DPI Canvas Preview Stage -->
+    <section class="lg:col-span-7 flex flex-col items-center justify-center rounded-2xl border border-slate-800/80 bg-slate-900/40 p-4 sm:p-6 lg:sticky lg:top-24">
+      <div class="mb-3 flex w-full flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <span class="flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          لائیو پری ویو — تحریر یا واٹر مارک کو ڈریگ کر کے سیٹ کریں
+        </span>
+        <span id="resolutionBadge" class="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-0.5 font-sans font-semibold text-gold-400">1080 × 1080 px</span>
+      </div>
+
+      <div class="studio-stage flex w-full items-center justify-center overflow-hidden rounded-xl border border-slate-800/70 bg-slate-950/70 p-3 sm:p-6">
+        <canvas id="posterCanvas" width="1080" height="1080" class="rounded-lg cursor-grab"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification (No alert() used) -->
+  <div
+    id="toast"
+    class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-6 rounded-xl border border-gold-500/50 bg-slate-900/95 px-5 py-3 text-sm font-semibold text-gold-300 opacity-0 shadow-2xl transition-all duration-300"
+  >
+    پوسٹر کامیابی سے ڈاؤن لوڈ ہو گیا!
+  </div>
+
+  <script>
+    /**
+     * اردو شاعری پوسٹر میکر پرو (v3.1 PRO)
+     * - Center-of-Frame Editable Watermark / Calligraphic Seal with Opacity Control & Presets
+     * - Built-in Poetry Library & 4 One-Click Complete Look Presets
+     * - Curved Circular Perimeter Text around the Watermark Seal
+     * - Save / Load / Delete Custom Style Presets via localStorage
+     */
+
+    const STORAGE_KEY = 'urdu_poetry_poster_presets_v3_1';
+
+    // 1. Curated Color Themes
+    const THEMES = [
+      {
+        id: 'royal-blue',
+        name: 'شاہی نیلا اور سنہرا',
+        bgStart: '#0a192f',
+        bgEnd: '#112240',
+        textColor: '#f8fafc',
+        accentColor: '#f5c542',
+        isLight: false,
+      },
+      {
+        id: 'sky-gold',
+        name: 'آسمانی نیلا اور گولڈ',
+        bgStart: '#0c4a6e',
+        bgEnd: '#0284c7',
+        textColor: '#ffffff',
+        accentColor: '#fde047',
+        isLight: false,
+      },
+      {
+        id: 'midnight-silver',
+        name: 'شبِ سیاہ اور چاندی',
+        bgStart: '#09090b',
+        bgEnd: '#1e293b',
+        textColor: '#f8fafc',
+        accentColor: '#cbd5e1',
+        isLight: false,
+      },
+      {
+        id: 'emerald',
+        name: 'زمردی سبز',
+        bgStart: '#064e3b',
+        bgEnd: '#022c22',
+        textColor: '#fef3c7',
+        accentColor: '#f5c542',
+        isLight: false,
+      },
+      {
+        id: 'parchment',
+        name: 'قدیم کاغذ',
+        bgStart: '#f5ebd6',
+        bgEnd: '#e2cea9',
+        textColor: '#2c1e16',
+        accentColor: '#9a5b13',
+        isLight: true,
+      },
+      {
+        id: 'sunset-crimson',
+        name: 'شفقِ شام',
+        bgStart: '#4c0519',
+        bgEnd: '#1f0409',
+        textColor: '#fff1f2',
+        accentColor: '#fbbf24',
+        isLight: false,
+      },
+    ];
+
+    // 2. Four One-Click Complete Style Presets
+    const ONE_CLICK_LOOKS = [
+      {
+        id: 'look-royal-gold',
+        title: 'شاہی نیلا اور سنہرا',
+        subtitle: 'نستعلیق • گلاس کارڈ • مرکزی سنہری مہر',
+        swatchStart: '#0a192f',
+        swatchEnd: '#112240',
+        accent: '#f5c542',
+        config: {
+          themeId: 'royal-blue',
+          fontFamily: "'Noto Nastaliq Urdu', serif",
+          textColor: '#f8fafc',
+          accentColor: '#f5c542',
+          sealColor: '#f5c542',
+          frameStyle: 'corners',
+          glassEnabled: true,
+          glassOpacity: 28,
+          glassBlur: 14,
+          glassRadius: 28,
+          glassBorder: true,
+          showDividers: true,
+          dividerStyle: 'diamond',
+          shadowBlur: 12,
+          shadowColor: '#000000',
+          sealStyle: 'double-ring',
+          sealMaskMode: 'luminous',
+          sealOpacity: 32,
+        },
+      },
+      {
+        id: 'look-sky-gold',
+        title: 'آسمانی نیلا اور گولڈ',
+        subtitle: 'گلزار • روشن نیلا • ہلالی لکیر',
+        swatchStart: '#0c4a6e',
+        swatchEnd: '#0284c7',
+        accent: '#fde047',
+        config: {
+          themeId: 'sky-gold',
+          fontFamily: "'Gulzar', serif",
+          textColor: '#ffffff',
+          accentColor: '#fde047',
+          sealColor: '#fde047',
+          frameStyle: 'royal',
+          glassEnabled: true,
+          glassOpacity: 22,
+          glassBlur: 16,
+          glassRadius: 34,
+          glassBorder: true,
+          showDividers: true,
+          dividerStyle: 'crescent',
+          shadowBlur: 14,
+          shadowColor: '#042f49',
+          sealStyle: 'starry-halo',
+          sealMaskMode: 'luminous',
+          sealOpacity: 34,
+        },
+      },
+      {
+        id: 'look-parchment',
+        title: 'قدیم ادبی کاغذ',
+        subtitle: 'امیری نسخ • دیوانی بارڈر • پھول دار بیل',
+        swatchStart: '#f5ebd6',
+        swatchEnd: '#e2cea9',
+        accent: '#9a5b13',
+        config: {
+          themeId: 'parchment',
+          fontFamily: "'Amiri', serif",
+          textColor: '#2c1e16',
+          accentColor: '#9a5b13',
+          sealColor: '#854d0e',
+          frameStyle: 'royal',
+          glassEnabled: false,
+          glassOpacity: 15,
+          glassBlur: 6,
+          glassRadius: 16,
+          glassBorder: true,
+          showDividers: true,
+          dividerStyle: 'floral',
+          shadowBlur: 0,
+          shadowColor: '#000000',
+          sealStyle: 'double-ring',
+          sealMaskMode: 'normal',
+          sealOpacity: 22,
+        },
+      },
+      {
+        id: 'look-midnight-silver',
+        title: 'شبِ سیاہ اور چاندی',
+        subtitle: 'نستعلیق • ڈارک گلاس • سادہ باریک فریم',
+        swatchStart: '#09090b',
+        swatchEnd: '#1e293b',
+        accent: '#cbd5e1',
+        config: {
+          themeId: 'midnight-silver',
+          fontFamily: "'Noto Nastaliq Urdu', serif",
+          textColor: '#f8fafc',
+          accentColor: '#cbd5e1',
+          sealColor: '#e2e8f0',
+          frameStyle: 'minimal',
+          glassEnabled: true,
+          glassOpacity: 36,
+          glassBlur: 18,
+          glassRadius: 24,
+          glassBorder: true,
+          showDividers: true,
+          dividerStyle: 'diamond',
+          shadowBlur: 16,
+          shadowColor: '#000000',
+          sealStyle: 'minimal-stamp',
+          sealMaskMode: 'luminous',
+          sealOpacity: 30,
+        },
+      },
+    ];
+
+    // 3. Built-in Categorized Urdu Poetry Library
+    const POETRY_LIBRARY = [
+      {
+        category: 'علامہ اقبال',
+        poet: 'علامہ اقبال',
+        text: 'ستاروں سے آگے *جہاں* اور بھی ہیں\nابھی *عشق* کے امتحاں اور بھی ہیں',
+      },
+      {
+        category: 'علامہ اقبال',
+        poet: 'علامہ اقبال',
+        text: 'خودی کو کر *بلند* اتنا کہ ہر تقدیر سے پہلے\nخدا بندے سے خود پوچھے بتا تیری *رضا* کیا ہے',
+      },
+      {
+        category: 'علامہ اقبال',
+        poet: 'علامہ اقبال',
+        text: 'تندیٔ *بادِ مخالف* سے نہ گھبرا اے عقاب\nیہ تو چلتی ہے تجھے *اونچا* اڑانے کے لیے',
+      },
+      {
+        category: 'مرزا غالب',
+        poet: 'مرزا غالب',
+        text: 'ہزاروں *خواہشیں* ایسی کہ ہر خواہش پہ دم نکلے\nبہت نکلے مرے *ارمان* لیکن پھر بھی کم نکلے',
+      },
+      {
+        category: 'مرزا غالب',
+        poet: 'مرزا غالب',
+        text: 'دلِ ناداں تجھے *ہوا* کیا ہے\nآخر اس درد کی *دوا* کیا ہے',
+      },
+      {
+        category: 'مرزا غالب',
+        poet: 'مرزا غالب',
+        text: 'بازیچۂ *اطفال* ہے دنیا مرے آگے\nہوتا ہے شب و روز *تماشا* مرے آگے',
+      },
+      {
+        category: 'احمد فراز',
+        poet: 'احمد فراز',
+        text: 'سنا ہے لوگ اسے *آنکھ* بھر کے دیکھتے ہیں\nسو اس کے شہر میں کچھ دن *ٹھہر* کے دیکھتے ہیں',
+      },
+      {
+        category: 'احمد فراز',
+        poet: 'احمد فراز',
+        text: 'اب کے ہم *بچھڑے* تو شاید کبھی خوابوں میں ملیں\nجس طرح سوکھے ہوئے *پھول* کتابوں میں ملیں',
+      },
+      {
+        category: 'فیض و جون',
+        poet: 'فیض احمد فیض',
+        text: 'اور بھی *دکھ* ہیں زمانے میں محبت کے سوا\nراحتیں اور بھی ہیں *وصل* کی راحت کے سوا',
+      },
+      {
+        category: 'فیض و جون',
+        poet: 'جون ایلیا',
+        text: 'کتنی *دلکش* ہو تم کتنا دل جو ہوں میں\nکیا ستم ہے کہ ہم لوگ *مر* جائیں گے',
+      },
+      {
+        category: 'فیض و جون',
+        poet: 'جون ایلیا',
+        text: 'یہ مجھے *چین* کیوں نہیں پڑتا\nایک ہی *شخص* تھا جہان میں کیا',
+      },
+      {
+        category: 'جدید و متفرق',
+        poet: 'پروین شاکر',
+        text: 'کو بہ کو پھیل گئی بات *شناسائی* کی\nاس نے خوشبو کی طرح میری *پذیرائی* کی',
+      },
+      {
+        category: 'جدید و متفرق',
+        poet: 'کلیم عاجز',
+        text: 'دامن پہ کوئی *چھینٹ* نہ خنجر پہ کوئی داغ\nتم قتل کرو ہو کہ *کرامات* کرو ہو',
+      },
+      {
+        category: 'جدید و متفرق',
+        poet: 'م ق بَدْر',
+        text: 'چراغِ *فکر* جلا کر اندھیری راتوں میں\nنئی سحر کا *پیمبر* تلاش کرتے ہیں',
+      },
+    ];
+
+    const POETRY_CATEGORIES = ['سب', 'علامہ اقبال', 'مرزا غالب', 'احمد فراز', 'فیض و جون', 'جدید و متفرق'];
+
+    // 4. Photo Filter Presets
+    const FILTER_PRESETS = {
+      none: { brightness: 100, contrast: 100, saturate: 100, css: '' },
+      noir: { brightness: 95, contrast: 120, saturate: 0, css: 'grayscale(100%)' },
+      sepia: { brightness: 100, contrast: 105, saturate: 110, css: 'sepia(75%)' },
+      moody: { brightness: 80, contrast: 128, saturate: 82, css: '' },
+      warm: { brightness: 98, contrast: 106, saturate: 135, css: 'sepia(25%)' },
+      cool: { brightness: 92, contrast: 108, saturate: 85, css: 'hue-rotate(185deg)' },
+    };
+
+    // 5. Aspect Ratio Presets
+    const RATIOS = {
+      '1:1': { width: 1080, height: 1080 },
+      '4:5': { width: 1080, height: 1350 },
+      '9:16': { width: 1080, height: 1920 },
+      '16:9': { width: 1920, height: 1080 },
+    };
+
+    // 6. Default State Factory (Watermark dead-center in frame at 20% opacity)
+    function createDefaultState() {
+      return {
+        poetry: 'ستاروں سے آگے *جہاں* اور بھی ہیں\nابھی *عشق* کے امتحاں اور بھی ہیں',
+        poet: 'م ق بَدْر',
+        showPoet: true,
+        themeId: 'royal-blue',
+        ratio: '1:1',
+        fontFamily: "'Noto Nastaliq Urdu', serif",
+        fontSize: 56,
+        poetSize: 34,
+        lineHeight: 2.2,
+        xOffset: 0,
+        yOffset: 0,
+        textColor: '#f8fafc',
+        accentColor: '#f5c542',
+        align: 'center',
+        shadowBlur: 12,
+        shadowColor: '#000000',
+        frameStyle: 'corners',
+        showDividers: true,
+        dividerStyle: 'diamond',
+
+        // Background Image & Filters
+        bgImage: null,
+        bgBlur: 0,
+        bgOverlay: 40,
+        filterPreset: 'none',
+        bgBrightness: 100,
+        bgContrast: 100,
+        bgSaturate: 100,
+        vignetteEnabled: true,
+        vignetteStrength: 45,
+
+        // Glassmorphism Card
+        glassEnabled: true,
+        glassOpacity: 28,
+        glassBlur: 14,
+        glassRadius: 28,
+        glassBorder: true,
+
+        // Center-of-Frame Editable Watermark / Seal Mask (On top of Glass Card)
+        sealEnabled: true,
+        sealUrdu: 'م ق بَدْر',
+        sealEng: 'M Q BADR',
+        sealStyle: 'double-ring',
+        sealMaskMode: 'luminous',
+        sealClipToCard: true,
+        sealAboveText: false,
+        sealFontFamily: 'inherit',
+        sealTextScale: 100,
+        sealCurvedEnabled: true,
+        sealCurvedText: '• اردو شاعری پوسٹر اسٹوڈیو • م ق بَدْر •',
+        sealCurvedSize: 12,
+        sealCurvedAngle: 0,
+        sealLogoImg: null,
+        sealSize: 270,
+        sealOpacity: 32,
+        sealColor: '#f5c542',
+        sealNormX: 0.5,
+        sealNormY: 0.5,
+      };
+    }
+
+    let state = createDefaultState();
+    let selectedPoetryCategory = 'سب';
+
+    // Interactive Bounding Boxes for Drag-and-Drop
+    let textBounds = { x: 0, y: 0, w: 0, h: 0 };
+    let sealBounds = { cx: 0, cy: 0, r: 0 };
+    let dragState = {
+      target: null,
+      startX: 0,
+      startY: 0,
+      origXOffset: 0,
+      origYOffset: 0,
+      origSealCx: 0,
+      origSealCy: 0,
+    };
+
+    // DOM References
+    const canvas = document.getElementById('posterCanvas');
+    const ctx = canvas.getContext('2d');
+    const resolutionBadge = document.getElementById('resolutionBadge');
+    const toast = document.getElementById('toast');
+
+    const poetryInput = document.getElementById('poetryInput');
+    const poetInput = document.getElementById('poetInput');
+    const showPoetToggle = document.getElementById('showPoetToggle');
+    const fontSelect = document.getElementById('fontSelect');
+    const customFontInput = document.getElementById('customFontInput');
+    const customFontBadge = document.getElementById('customFontBadge');
+    const textColorPicker = document.getElementById('textColorPicker');
+    const accentColorPicker = document.getElementById('accentColorPicker');
+    const alignBtns = document.querySelectorAll('.align-btn');
+    const fontSizeSlider = document.getElementById('fontSizeSlider');
+    const fontSizeValue = document.getElementById('fontSizeValue');
+    const poetSizeSlider = document.getElementById('poetSizeSlider');
+    const poetSizeValue = document.getElementById('poetSizeValue');
+    const lineHeightSlider = document.getElementById('lineHeightSlider');
+    const lineHeightValue = document.getElementById('lineHeightValue');
+    const xOffsetSlider = document.getElementById('xOffsetSlider');
+    const xOffsetValue = document.getElementById('xOffsetValue');
+    const yOffsetSlider = document.getElementById('yOffsetSlider');
+    const yOffsetValue = document.getElementById('yOffsetValue');
+    const resetTextPosBtn = document.getElementById('resetTextPosBtn');
+
+    // Library & One-Click Presets DOM
+    const oneClickLookGrid = document.getElementById('oneClickLookGrid');
+    const poetryCategoryBar = document.getElementById('poetryCategoryBar');
+    const poetryLibraryList = document.getElementById('poetryLibraryList');
+    const poetryCountBadge = document.getElementById('poetryCountBadge');
+
+    // Theme & Photo Filter DOM
+    const ratioBtns = document.querySelectorAll('.ratio-btn');
+    const themeGrid = document.getElementById('themeGrid');
+    const bgImageInput = document.getElementById('bgImageInput');
+    const bgImageLabel = document.getElementById('bgImageLabel');
+    const removeBgBtn = document.getElementById('removeBgBtn');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const brightnessSlider = document.getElementById('brightnessSlider');
+    const brightnessValue = document.getElementById('brightnessValue');
+    const contrastSlider = document.getElementById('contrastSlider');
+    const contrastValue = document.getElementById('contrastValue');
+    const saturateSlider = document.getElementById('saturateSlider');
+    const saturateValue = document.getElementById('saturateValue');
+    const blurSlider = document.getElementById('blurSlider');
+    const blurValue = document.getElementById('blurValue');
+    const overlaySlider = document.getElementById('overlaySlider');
+    const overlayValue = document.getElementById('overlayValue');
+    const vignetteToggle = document.getElementById('vignetteToggle');
+    const vignetteSlider = document.getElementById('vignetteSlider');
+    const vignetteValue = document.getElementById('vignetteValue');
+
+    // Glass & Frame DOM
+    const glassToggle = document.getElementById('glassToggle');
+    const glassOpacitySlider = document.getElementById('glassOpacitySlider');
+    const glassOpacityValue = document.getElementById('glassOpacityValue');
+    const glassBlurSlider = document.getElementById('glassBlurSlider');
+    const glassBlurValue = document.getElementById('glassBlurValue');
+    const glassRadiusSlider = document.getElementById('glassRadiusSlider');
+    const glassRadiusValue = document.getElementById('glassRadiusValue');
+    const glassBorderToggle = document.getElementById('glassBorderToggle');
+
+    const shadowBlurSlider = document.getElementById('shadowBlurSlider');
+    const shadowBlurValue = document.getElementById('shadowBlurValue');
+    const shadowColorPicker = document.getElementById('shadowColorPicker');
+    const frameSelect = document.getElementById('frameSelect');
+    const dividerToggle = document.getElementById('dividerToggle');
+    const dividerSelect = document.getElementById('dividerSelect');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const transparentBtn = document.getElementById('transparentBtn');
+    const headerDownloadBtn = document.getElementById('headerDownloadBtn');
+    const headerTransparentBtn = document.getElementById('headerTransparentBtn');
+
+    // Watermark / Seal, Curved Text & Saved Presets DOM
+    const sealToggle = document.getElementById('sealToggle');
+    const sealMaskModeSelect = document.getElementById('sealMaskModeSelect');
+    const sealClipToCardToggle = document.getElementById('sealClipToCardToggle');
+    const sealAboveTextToggle = document.getElementById('sealAboveTextToggle');
+    const sealUrduInput = document.getElementById('sealUrduInput');
+    const sealEngInput = document.getElementById('sealEngInput');
+    const sealStyleSelect = document.getElementById('sealStyleSelect');
+    const sealFontSelect = document.getElementById('sealFontSelect');
+    const sealTextScaleSlider = document.getElementById('sealTextScaleSlider');
+    const sealTextScaleValue = document.getElementById('sealTextScaleValue');
+    const sealCurvedToggle = document.getElementById('sealCurvedToggle');
+    const sealCurvedInput = document.getElementById('sealCurvedInput');
+    const sealCurvedSizeSlider = document.getElementById('sealCurvedSizeSlider');
+    const sealCurvedSizeValue = document.getElementById('sealCurvedSizeValue');
+    const sealCurvedAngleSlider = document.getElementById('sealCurvedAngleSlider');
+    const sealCurvedAngleValue = document.getElementById('sealCurvedAngleValue');
+    const sealLogoInput = document.getElementById('sealLogoInput');
+    const sealLogoLabel = document.getElementById('sealLogoLabel');
+    const removeSealLogoBtn = document.getElementById('removeSealLogoBtn');
+    const sealPosBtns = document.querySelectorAll('.seal-pos-btn');
+    const sealSizeSlider = document.getElementById('sealSizeSlider');
+    const sealSizeValue = document.getElementById('sealSizeValue');
+    const sealOpacitySlider = document.getElementById('sealOpacitySlider');
+    const sealOpacityValue = document.getElementById('sealOpacityValue');
+    const opacityPresetBtns = document.querySelectorAll('.opacity-preset-btn');
+    const sealColorPicker = document.getElementById('sealColorPicker');
+
+    const presetNameInput = document.getElementById('presetNameInput');
+    const savePresetBtn = document.getElementById('savePresetBtn');
+    const savedPresetsList = document.getElementById('savedPresetsList');
+    const resetAllDefaultBtn = document.getElementById('resetAllDefaultBtn');
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    let toastTimer = null;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-6');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-6');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function updateOpacityPresetButtons(val) {
+      opacityPresetBtns.forEach(btn => {
+        const active = Number(btn.dataset.opacity) === Number(val);
+        btn.className = active
+          ? 'opacity-preset-btn rounded-lg border border-gold-500 bg-gold-500/20 py-1.5 font-sans text-[11px] font-bold text-gold-300'
+          : 'opacity-preset-btn rounded-lg border border-slate-700 bg-slate-900 py-1.5 font-sans text-[11px] font-semibold text-slate-300 hover:border-gold-500/50';
+      });
+    }
+
+    function updateSealPositionButtons() {
+      const isCenter = Math.abs(state.sealNormX - 0.5) < 0.01 && Math.abs(state.sealNormY - 0.5) < 0.01;
+      sealPosBtns.forEach(btn => {
+        const pos = btn.dataset.pos;
+        if (pos === 'center') {
+          btn.className = isCenter
+            ? 'seal-pos-btn flex w-full items-center justify-center gap-2 rounded-xl border border-gold-500 bg-gold-500/20 py-2.5 text-xs font-bold text-gold-300 shadow transition hover:bg-gold-500/30'
+            : 'seal-pos-btn flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-950/70 py-2.5 text-xs font-semibold text-slate-300 transition hover:border-gold-500/50 hover:text-gold-300';
+        } else {
+          const coords = SEAL_PRESET_COORDS[pos];
+          const active =
+            coords &&
+            Math.abs(state.sealNormX - coords.x) < 0.01 &&
+            Math.abs(state.sealNormY - coords.y) < 0.01;
+          btn.className = active
+            ? 'seal-pos-btn rounded-xl border border-gold-500 bg-gold-500/15 py-2 text-xs font-bold text-gold-300'
+            : 'seal-pos-btn rounded-xl border border-slate-700 bg-slate-950/60 py-2 text-xs font-semibold text-slate-300 hover:border-slate-500';
+        }
+      });
+    }
+
+    // Sync All UI Controls with Current `state`
+    function syncUIFromState() {
+      poetryInput.value = state.poetry;
+      poetInput.value = state.poet;
+      showPoetToggle.checked = state.showPoet;
+
+      const hasOption = Array.from(fontSelect.options).some(opt => opt.value === state.fontFamily);
+      if (hasOption) fontSelect.value = state.fontFamily;
+
+      textColorPicker.value = state.textColor;
+      accentColorPicker.value = state.accentColor;
+
+      alignBtns.forEach(b => {
+        const active = b.dataset.align === state.align;
+        b.className = active
+          ? 'align-btn rounded-xl border border-gold-500 bg-gold-500/15 py-2 text-xs font-bold text-gold-300'
+          : 'align-btn rounded-xl border border-slate-700 bg-slate-950/60 py-2 text-xs font-semibold text-slate-300 hover:border-slate-500';
+      });
+
+      fontSizeSlider.value = state.fontSize;
+      fontSizeValue.textContent = `${state.fontSize}px`;
+      poetSizeSlider.value = state.poetSize;
+      poetSizeValue.textContent = `${state.poetSize}px`;
+      lineHeightSlider.value = state.lineHeight;
+      lineHeightValue.textContent = Number(state.lineHeight).toFixed(1);
+      xOffsetSlider.value = Math.max(-400, Math.min(400, state.xOffset));
+      xOffsetValue.textContent = `${state.xOffset}px`;
+      yOffsetSlider.value = Math.max(-450, Math.min(450, state.yOffset));
+      yOffsetValue.textContent = `${state.yOffset}px`;
+
+      // Ratio UI
+      const dims = RATIOS[state.ratio] || RATIOS['1:1'];
+      resolutionBadge.textContent = `${dims.width} × ${dims.height} px`;
+      ratioBtns.forEach(b => {
+        const active = b.dataset.ratio === state.ratio;
+        b.className = active
+          ? 'ratio-btn rounded-xl border border-gold-500 bg-gold-500/15 px-3 py-2.5 text-xs font-bold text-gold-300 transition'
+          : 'ratio-btn rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2.5 text-xs font-semibold text-slate-300 transition hover:border-slate-500';
+      });
+
+      // Filter UI
+      filterBtns.forEach(b => {
+        const active = b.dataset.filter === state.filterPreset;
+        b.className = active
+          ? 'filter-btn rounded-lg border border-gold-500 bg-gold-500/15 py-1.5 text-xs font-bold text-gold-300'
+          : 'filter-btn rounded-lg border border-slate-700 bg-slate-900 py-1.5 text-xs font-semibold text-slate-300';
+      });
+
+      brightnessSlider.value = state.bgBrightness;
+      brightnessValue.textContent = `${state.bgBrightness}%`;
+      contrastSlider.value = state.bgContrast;
+      contrastValue.textContent = `${state.bgContrast}%`;
+      saturateSlider.value = state.bgSaturate;
+      saturateValue.textContent = `${state.bgSaturate}%`;
+      blurSlider.value = state.bgBlur;
+      blurValue.textContent = `${state.bgBlur}px`;
+      overlaySlider.value = state.bgOverlay;
+      overlayValue.textContent = `${state.bgOverlay}%`;
+      vignetteToggle.checked = state.vignetteEnabled;
+      vignetteSlider.value = state.vignetteStrength;
+      vignetteValue.textContent = `${state.vignetteStrength}%`;
+
+      // Glass & Frame UI
+      glassToggle.checked = state.glassEnabled;
+      glassOpacitySlider.value = state.glassOpacity;
+      glassOpacityValue.textContent = `${state.glassOpacity}%`;
+      glassBlurSlider.value = state.glassBlur;
+      glassBlurValue.textContent = `${state.glassBlur}px`;
+      glassRadiusSlider.value = state.glassRadius;
+      glassRadiusValue.textContent = `${state.glassRadius}px`;
+      glassBorderToggle.checked = state.glassBorder;
+
+      shadowBlurSlider.value = state.shadowBlur;
+      shadowBlurValue.textContent = `${state.shadowBlur}px`;
+      shadowColorPicker.value = state.shadowColor;
+      frameSelect.value = state.frameStyle;
+      dividerToggle.checked = state.showDividers;
+      dividerSelect.value = state.dividerStyle;
+
+      // Watermark / Seal & Curved Text UI
+      sealToggle.checked = state.sealEnabled;
+      sealMaskModeSelect.value = state.sealMaskMode || 'luminous';
+      sealClipToCardToggle.checked = state.sealClipToCard !== false;
+      sealAboveTextToggle.checked = Boolean(state.sealAboveText);
+      sealUrduInput.value = state.sealUrdu;
+      sealEngInput.value = state.sealEng;
+      sealStyleSelect.value = state.sealStyle;
+      sealFontSelect.value = state.sealFontFamily || 'inherit';
+      sealTextScaleSlider.value = state.sealTextScale || 100;
+      sealTextScaleValue.textContent = `${state.sealTextScale || 100}%`;
+      sealCurvedToggle.checked = state.sealCurvedEnabled;
+      sealCurvedInput.value = state.sealCurvedText;
+      sealCurvedSizeSlider.value = state.sealCurvedSize;
+      sealCurvedSizeValue.textContent = `${state.sealCurvedSize}px`;
+      sealCurvedAngleSlider.value = state.sealCurvedAngle;
+      sealCurvedAngleValue.textContent = `${state.sealCurvedAngle}°`;
+      sealSizeSlider.value = state.sealSize;
+      sealSizeValue.textContent = `${state.sealSize}px`;
+      sealOpacitySlider.value = state.sealOpacity;
+      sealOpacityValue.textContent = `${state.sealOpacity}%`;
+      updateOpacityPresetButtons(state.sealOpacity);
+      updateSealPositionButtons();
+      sealColorPicker.value = state.sealColor;
+
+      renderThemeCards();
+    }
+
+    // Helper: Hex to RGBA
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      const bigint = parseInt(
+        clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean,
+        16
+      );
+      const r = (bigint >> 16) & 255;
+      const g = (bigint >> 8) & 255;
+      const b = bigint & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    // Helper: Rounded Rectangle Path
+    function traceRoundRect(context, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      context.beginPath();
+      context.moveTo(x + radius, y);
+      context.arcTo(x + w, y, x + w, y + h, radius);
+      context.arcTo(x + w, y + h, x, y + h, radius);
+      context.arcTo(x, y + h, x, y, radius);
+      context.arcTo(x, y, x + w, y, radius);
+      context.closePath();
+    }
+
+    // Parse *highlighted* words in a line
+    function parseSegments(line) {
+      const parts = line.split(/(\*[^*]+\*)/g).filter(Boolean);
+      if (parts.length === 0) return [{ text: ' ', highlight: false }];
+      return parts.map(part => {
+        if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+          return { text: part.slice(1, -1), highlight: true };
+        }
+        return { text: part, highlight: false };
+      });
+    }
+
+    // Render One-Click Complete Style Cards
+    function renderOneClickLooks() {
+      oneClickLookGrid.innerHTML = '';
+      ONE_CLICK_LOOKS.forEach(look => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className =
+          'group flex flex-col items-start gap-1.5 rounded-xl border border-slate-800 bg-slate-900/85 p-3 text-right transition hover:border-gold-500/70 hover:bg-slate-900 active:scale-[0.98]';
+        btn.innerHTML = `
+          <div class="flex w-full items-center justify-between">
+            <span
+              class="h-6 w-12 rounded-md border border-white/20 shadow-inner"
+              style="background: linear-gradient(135deg, ${look.swatchStart}, ${look.swatchEnd});"
+            ></span>
+            <span class="h-3 w-3 rounded-full border border-black/30" style="background:${look.accent};"></span>
+          </div>
+          <span class="text-xs font-bold text-slate-100 group-hover:text-gold-300">${look.title}</span>
+          <span class="text-[10px] leading-snug text-slate-400">${look.subtitle}</span>
+        `;
+        btn.addEventListener('click', () => {
+          Object.assign(state, look.config);
+          syncUIFromState();
+          renderPoster();
+          showToast(`«${look.title}» اسٹائل لاگو کر دیا گیا!`);
+        });
+        oneClickLookGrid.appendChild(btn);
+      });
+    }
+
+    // Render Poetry Library Category Bar & Couplet List
+    function renderPoetryLibrary() {
+      poetryCategoryBar.innerHTML = '';
+      POETRY_CATEGORIES.forEach(cat => {
+        const active = selectedPoetryCategory === cat;
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.textContent = cat;
+        pill.className = active
+          ? 'rounded-lg border border-gold-500 bg-gold-500/20 px-2.5 py-1 text-xs font-bold text-gold-300'
+          : 'rounded-lg border border-slate-800 bg-slate-950/70 px-2.5 py-1 text-xs font-semibold text-slate-400 hover:border-slate-600 hover:text-slate-200';
+        pill.addEventListener('click', () => {
+          selectedPoetryCategory = cat;
+          renderPoetryLibrary();
+        });
+        poetryCategoryBar.appendChild(pill);
+      });
+
+      const filtered =
+        selectedPoetryCategory === 'سب'
+          ? POETRY_LIBRARY
+          : POETRY_LIBRARY.filter(item => item.category === selectedPoetryCategory);
+
+      poetryCountBadge.textContent = `${filtered.length} اشعار`;
+      poetryLibraryList.innerHTML = '';
+
+      filtered.forEach(item => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className =
+          'w-full rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 text-right transition hover:border-gold-500/60 hover:bg-slate-900/90 active:scale-[0.99]';
+
+        const formattedHtml = item.text
+          .split('\n')
+          .map(line =>
+            line.replace(
+              /\*([^*]+)\*/g,
+              '<span class="text-gold-400 font-bold">$1</span>'
+            )
+          )
+          .join('<br/>');
+
+        card.innerHTML = `
+          <div class="font-nastaliq text-sm leading-[2.3] text-slate-100">${formattedHtml}</div>
+          <div class="mt-2 flex items-center justify-between border-t border-slate-800/80 pt-2 text-[11px]">
+            <span class="font-bold text-gold-400">— ${item.poet}</span>
+            <span class="rounded-md bg-slate-800/90 px-2 py-0.5 text-[10px] text-slate-300">منتخب کریں</span>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          state.poetry = item.text;
+          state.poet = item.poet;
+          state.showPoet = true;
+          poetryInput.value = item.text;
+          poetInput.value = item.poet;
+          showPoetToggle.checked = true;
+          renderPoster();
+          showToast(`«${item.poet}» کا شعر کینوس پر لوڈ ہو گیا!`);
+        });
+
+        poetryLibraryList.appendChild(card);
+      });
+    }
+
+    // Render Theme Selector Cards
+    function renderThemeCards() {
+      themeGrid.innerHTML = '';
+      THEMES.forEach(theme => {
+        const isActive = state.themeId === theme.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `flex items-center gap-2.5 rounded-xl border p-2.5 text-right transition ${
+          isActive
+            ? 'border-gold-500 bg-gold-500/15 ring-1 ring-gold-500/40'
+            : 'border-slate-700/80 bg-slate-950/60 hover:border-slate-500'
+        }`;
+        btn.innerHTML = `
+          <span
+            class="h-8 w-8 shrink-0 rounded-lg border border-white/20 shadow-inner"
+            style="background: linear-gradient(135deg, ${theme.bgStart}, ${theme.bgEnd});"
+          ></span>
+          <span class="text-xs font-bold leading-snug ${isActive ? 'text-gold-300' : 'text-slate-200'}">
+            ${theme.name}
+          </span>
+        `;
+        btn.addEventListener('click', () => {
+          state.themeId = theme.id;
+          state.textColor = theme.textColor;
+          state.accentColor = theme.accentColor;
+          state.sealColor = theme.accentColor;
+          textColorPicker.value = theme.textColor;
+          accentColorPicker.value = theme.accentColor;
+          sealColorPicker.value = theme.accentColor;
+          if (theme.isLight && state.shadowColor === '#000000') {
+            state.shadowBlur = 0;
+            shadowBlurSlider.value = 0;
+            shadowBlurValue.textContent = '0px';
+          }
+          renderThemeCards();
+          renderPoster();
+        });
+        themeGrid.appendChild(btn);
+      });
+    }
+
+    // Build CSS Filter String for Background Photo
+    function getBgFilterString(extraBlur = 0) {
+      const preset = FILTER_PRESETS[state.filterPreset] || FILTER_PRESETS.none;
+      const totalBlur = state.bgBlur + extraBlur;
+      const parts = [
+        `brightness(${state.bgBrightness}%)`,
+        `contrast(${state.bgContrast}%)`,
+        `saturate(${state.bgSaturate}%)`,
+      ];
+      if (preset.css) parts.push(preset.css);
+      if (totalBlur > 0) parts.push(`blur(${totalBlur}px)`);
+      return parts.join(' ');
+    }
+
+    // Draw Background Layer
+    function drawBackgroundLayer(w, h, extraBlur = 0) {
+      const theme = THEMES.find(t => t.id === state.themeId) || THEMES[0];
+
+      if (state.bgImage) {
+        ctx.save();
+        const img = state.bgImage;
+        const totalBlur = state.bgBlur + extraBlur;
+        const scale = Math.max(w / img.width, h / img.height) * (1 + totalBlur * 0.015);
+        const drawW = img.width * scale;
+        const drawH = img.height * scale;
+        const drawX = (w - drawW) / 2;
+        const drawY = (h - drawH) / 2;
+
+        ctx.filter = getBgFilterString(extraBlur);
+        ctx.drawImage(img, drawX, drawY, drawW, drawH);
+        ctx.restore();
+
+        if (state.bgOverlay > 0) {
+          ctx.fillStyle = `rgba(0, 0, 0, ${state.bgOverlay / 100})`;
+          ctx.fillRect(0, 0, w, h);
+        }
+      } else {
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, theme.bgStart);
+        grad.addColorStop(1, theme.bgEnd);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        const glow = ctx.createRadialGradient(w / 2, h / 2, 20, w / 2, h / 2, Math.max(w, h) * 0.65);
+        glow.addColorStop(0, theme.isLight ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.07)');
+        glow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+      }
+    }
+
+    // Draw Glassmorphism Card Behind Poetry Block
+    function drawGlassCard(w, h, box) {
+      const theme = THEMES.find(t => t.id === state.themeId) || THEMES[0];
+      ctx.save();
+
+      traceRoundRect(ctx, box.x, box.y, box.w, box.h, state.glassRadius);
+      ctx.clip();
+
+      if (state.glassBlur > 0) {
+        drawBackgroundLayer(w, h, state.glassBlur);
+      }
+
+      const alpha = state.glassOpacity / 100;
+      const glassGrad = ctx.createLinearGradient(box.x, box.y, box.x + box.w, box.y + box.h);
+      if (theme.isLight && !state.bgImage) {
+        glassGrad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(0.85, alpha + 0.18)})`);
+        glassGrad.addColorStop(1, `rgba(255, 248, 235, ${alpha})`);
+      } else {
+        glassGrad.addColorStop(0, `rgba(15, 23, 42, ${Math.min(0.88, alpha + 0.12)})`);
+        glassGrad.addColorStop(0.5, `rgba(30, 41, 59, ${alpha})`);
+        glassGrad.addColorStop(1, `rgba(15, 23, 42, ${Math.min(0.88, alpha + 0.14)})`);
+      }
+      ctx.fillStyle = glassGrad;
+      ctx.fillRect(box.x, box.y, box.w, box.h);
+
+      const sheen = ctx.createLinearGradient(box.x, box.y, box.x, box.y + box.h * 0.45);
+      sheen.addColorStop(0, 'rgba(255, 255, 255, 0.14)');
+      sheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = sheen;
+      ctx.fillRect(box.x, box.y, box.w, box.h * 0.45);
+
+      ctx.restore();
+
+      ctx.save();
+      traceRoundRect(ctx, box.x, box.y, box.w, box.h, state.glassRadius);
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+      ctx.shadowBlur = 28;
+      ctx.shadowOffsetY = 12;
+      ctx.lineWidth = state.glassBorder ? 2 : 1;
+      ctx.strokeStyle = state.glassBorder
+        ? hexToRgba(state.accentColor, 0.45)
+        : 'rgba(255, 255, 255, 0.16)';
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Draw Ornamental Vector Dividers
+    function drawDivider(cx, y, width, color, style) {
+      ctx.save();
+      const halfW = width / 2;
+      const gap = 36;
+
+      const leftGrad = ctx.createLinearGradient(cx - halfW, y, cx - gap, y);
+      leftGrad.addColorStop(0, hexToRgba(color, 0));
+      leftGrad.addColorStop(1, hexToRgba(color, 0.85));
+      ctx.strokeStyle = leftGrad;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx - halfW, y);
+      ctx.lineTo(cx - gap, y);
+      ctx.stroke();
+
+      const rightGrad = ctx.createLinearGradient(cx + gap, y, cx + halfW, y);
+      rightGrad.addColorStop(0, hexToRgba(color, 0.85));
+      rightGrad.addColorStop(1, hexToRgba(color, 0));
+      ctx.strokeStyle = rightGrad;
+      ctx.beginPath();
+      ctx.moveTo(cx + gap, y);
+      ctx.lineTo(cx + halfW, y);
+      ctx.stroke();
+
+      ctx.strokeStyle = hexToRgba(color, 0.9);
+      ctx.fillStyle = hexToRgba(color, 0.95);
+
+      if (style === 'diamond') {
+        ctx.beginPath();
+        ctx.moveTo(cx, y - 9);
+        ctx.lineTo(cx + 9, y);
+        ctx.lineTo(cx, y + 9);
+        ctx.lineTo(cx - 9, y);
+        ctx.closePath();
+        ctx.fill();
+
+        [-20, 20].forEach(dx => {
+          ctx.beginPath();
+          ctx.arc(cx + dx, y, 3, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (style === 'crescent') {
+        ctx.beginPath();
+        ctx.arc(cx - 3, y, 9, 0.35 * Math.PI, 1.65 * Math.PI, false);
+        ctx.arc(cx + 2, y, 7, 1.65 * Math.PI, 0.35 * Math.PI, true);
+        ctx.closePath();
+        ctx.fill();
+
+        const sx = cx + 11;
+        ctx.beginPath();
+        ctx.moveTo(sx, y - 5);
+        ctx.lineTo(sx + 1.8, y - 1.8);
+        ctx.lineTo(sx + 5, y);
+        ctx.lineTo(sx + 1.8, y + 1.8);
+        ctx.lineTo(sx, y + 5);
+        ctx.lineTo(sx - 1.8, y + 1.8);
+        ctx.lineTo(sx - 5, y);
+        ctx.lineTo(sx - 1.8, y - 1.8);
+        ctx.closePath();
+        ctx.fill();
+      } else if (style === 'floral') {
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(cx - 24, y);
+        ctx.bezierCurveTo(cx - 12, y - 12, cx - 4, y + 12, cx, y);
+        ctx.bezierCurveTo(cx + 4, y - 12, cx + 12, y + 12, cx + 24, y);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, y, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+
+    // Draw Decorative Frames
+    function drawFrame(w, h, color, style) {
+      if (style === 'none') return;
+      ctx.save();
+
+      if (style === 'minimal') {
+        const inset = 44;
+        ctx.strokeStyle = hexToRgba(color, 0.55);
+        ctx.lineWidth = 2;
+        ctx.strokeRect(inset, inset, w - inset * 2, h - inset * 2);
+      } else if (style === 'royal') {
+        const outer = 38;
+        const inner = 54;
+        ctx.strokeStyle = hexToRgba(color, 0.75);
+        ctx.lineWidth = 3;
+        ctx.strokeRect(outer, outer, w - outer * 2, h - outer * 2);
+
+        ctx.strokeStyle = hexToRgba(color, 0.45);
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(inner, inner, w - inner * 2, h - inner * 2);
+
+        const corners = [
+          [outer, outer],
+          [w - inner, outer],
+          [outer, h - inner],
+          [w - inner, h - inner],
+        ];
+        ctx.fillStyle = hexToRgba(color, 0.65);
+        corners.forEach(([x, y]) => {
+          ctx.fillRect(x, y, inner - outer, inner - outer);
+        });
+      } else if (style === 'corners') {
+        const inset = 46;
+        const arm = Math.min(w, h) * 0.095;
+
+        ctx.strokeStyle = hexToRgba(color, 0.22);
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(inset, inset, w - inset * 2, h - inset * 2);
+
+        ctx.strokeStyle = hexToRgba(color, 0.85);
+        ctx.fillStyle = hexToRgba(color, 0.9);
+        ctx.lineWidth = 3;
+
+        const drawCorner = (x, y, dx, dy) => {
+          ctx.beginPath();
+          ctx.moveTo(x + dx * arm, y);
+          ctx.lineTo(x, y);
+          ctx.lineTo(x, y + dy * arm);
+          ctx.stroke();
+
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(x + dx * (arm * 0.72), y + dy * 12);
+          ctx.lineTo(x + dx * 12, y + dy * 12);
+          ctx.lineTo(x + dx * 12, y + dy * (arm * 0.72));
+          ctx.stroke();
+          ctx.lineWidth = 3;
+
+          const cx = x + dx * 12;
+          const cy = y + dy * 12;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - 5);
+          ctx.lineTo(cx + 5, cy);
+          ctx.lineTo(cx, cy + 5);
+          ctx.lineTo(cx - 5, cy);
+          ctx.closePath();
+          ctx.fill();
+        };
+
+        drawCorner(inset, inset, 1, 1);
+        drawCorner(w - inset, inset, -1, 1);
+        drawCorner(inset, h - inset, 1, -1);
+        drawCorner(w - inset, h - inset, -1, -1);
+      }
+
+      ctx.restore();
+    }
+
+    // Draw Curved Circular Perimeter Text Around Watermark Seal
+    function drawCurvedSealText(cx, cy, radius, text, fontSize, startAngleDeg, color, fontFamily) {
+      const cleanText = (text || '').trim();
+      if (!cleanText || radius <= 10) return;
+
+      ctx.save();
+      ctx.font = `600 ${fontSize}px ${fontFamily}`;
+      ctx.fillStyle = color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const hasArabic = /[\u0600-\u06FF]/.test(cleanText);
+      const startRad = -Math.PI / 2 + (startAngleDeg * Math.PI) / 180;
+
+      if (hasArabic) {
+        // Keep Urdu/Arabic words intact so contextual ligatures stay connected
+        ctx.direction = 'rtl';
+        const tokens = cleanText.split(/(\s+)/).filter(t => t.length > 0);
+        const metrics = tokens.map(t => ({ text: t, width: ctx.measureText(t).width }));
+        const totalArc = metrics.reduce((sum, m) => sum + m.width, 0);
+        const totalAngle = totalArc / radius;
+        let currentAngle = startRad + totalAngle / 2;
+
+        metrics.forEach(item => {
+          const tokenAngle = item.width / radius;
+          const midAngle = currentAngle - tokenAngle / 2;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(midAngle + Math.PI / 2);
+          ctx.fillText(item.text, 0, -radius);
+          ctx.restore();
+          currentAngle -= tokenAngle;
+        });
+      } else {
+        // Left-to-right character-by-character arc for Latin text
+        ctx.direction = 'ltr';
+        const chars = Array.from(cleanText);
+        const metrics = chars.map(ch => ({ ch, width: ctx.measureText(ch).width }));
+        const totalArc = metrics.reduce((sum, m) => sum + m.width, 0);
+        const totalAngle = totalArc / radius;
+        let currentAngle = startRad - totalAngle / 2;
+
+        metrics.forEach(item => {
+          const charAngle = item.width / radius;
+          const midAngle = currentAngle + charAngle / 2;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(midAngle + Math.PI / 2);
+          ctx.fillText(item.ch, 0, -radius);
+          ctx.restore();
+          currentAngle += charAngle;
+        });
+      }
+
+      ctx.restore();
+    }
+
+    // Render Seal Vector/Text Primitives (Reusable for Multi-Pass Masking)
+    function renderSealGraphics(cx, cy, r) {
+      if (state.sealLogoImg) {
+        const img = state.sealLogoImg;
+        const scale = Math.min((r * 2) / img.width, (r * 2) / img.height);
+        const dw = img.width * scale;
+        const dh = img.height * scale;
+        ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
+        return;
+      }
+
+      const color = state.sealColor;
+      const activeFont = state.sealFontFamily === 'inherit' ? state.fontFamily : state.sealFontFamily;
+      const textScale = (state.sealTextScale || 100) / 100;
+      const isTextOnly = state.sealStyle === 'text-only';
+
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+
+      const hasCurved = !isTextOnly && state.sealCurvedEnabled && state.sealCurvedText.trim().length > 0;
+      const innerRingRatio = hasCurved ? 0.67 : 0.86;
+
+      if (!isTextOnly) {
+        if (state.sealStyle === 'double-ring') {
+          ctx.lineWidth = Math.max(2.4, r * 0.04);
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.lineWidth = Math.max(1.4, r * 0.022);
+          ctx.beginPath();
+          ctx.arc(cx, cy, r * innerRingRatio, 0, Math.PI * 2);
+          ctx.stroke();
+
+          if (!hasCurved) {
+            [cy - r * 0.93, cy + r * 0.93].forEach(dy => {
+              ctx.beginPath();
+              ctx.arc(cx, dy, Math.max(2, r * 0.03), 0, Math.PI * 2);
+              ctx.fill();
+            });
+          }
+        } else if (state.sealStyle === 'starry-halo') {
+          ctx.lineWidth = Math.max(2.2, r * 0.036);
+          ctx.beginPath();
+          ctx.arc(cx, cy, r * 0.96, 0, Math.PI * 2);
+          ctx.stroke();
+
+          if (hasCurved) {
+            ctx.lineWidth = Math.max(1.2, r * 0.018);
+            ctx.beginPath();
+            ctx.arc(cx, cy, r * innerRingRatio, 0, Math.PI * 2);
+            ctx.stroke();
+          } else {
+            const count = 28;
+            for (let i = 0; i < count; i++) {
+              const angle = (i / count) * Math.PI * 2;
+              const dx = cx + Math.cos(angle) * (r * 0.84);
+              const dy = cy + Math.sin(angle) * (r * 0.84);
+              ctx.beginPath();
+              ctx.arc(dx, dy, Math.max(1.6, r * 0.022), 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        } else {
+          ctx.lineWidth = Math.max(2.2, r * 0.036);
+          ctx.beginPath();
+          ctx.arc(cx, cy, r * 0.96, 0, Math.PI * 2);
+          ctx.stroke();
+
+          if (hasCurved) {
+            ctx.lineWidth = Math.max(1.2, r * 0.016);
+            ctx.strokeStyle = hexToRgba(color, 0.7);
+            ctx.beginPath();
+            ctx.arc(cx, cy, r * innerRingRatio, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.strokeStyle = color;
+          }
+        }
+      }
+
+      if (hasCurved) {
+        const bandRadius = r * ((0.96 + innerRingRatio) / 2);
+        const scaledFontSize = Math.max(8, Math.round(state.sealCurvedSize * (r / 70)));
+        drawCurvedSealText(
+          cx,
+          cy,
+          bandRadius,
+          state.sealCurvedText,
+          scaledFontSize,
+          state.sealCurvedAngle,
+          color,
+          activeFont
+        );
+      }
+
+      const coreScale = (hasCurved ? 0.78 : isTextOnly ? 1.25 : 1.0) * textScale;
+      const urduText = state.sealUrdu.trim();
+      const engText = state.sealEng.trim();
+
+      if (urduText) {
+        ctx.save();
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const uFontSize = Math.round(r * (engText ? 0.42 : 0.52) * coreScale);
+        ctx.font = `700 ${uFontSize}px ${activeFont}`;
+        ctx.fillText(urduText, cx, engText ? cy - r * 0.12 * coreScale : cy);
+        ctx.restore();
+      }
+
+      if (engText) {
+        ctx.save();
+        ctx.lineWidth = Math.max(1.2, r * 0.014);
+        ctx.strokeStyle = hexToRgba(color, 0.75);
+        ctx.beginPath();
+        ctx.moveTo(cx - r * 0.42 * coreScale, cy + r * 0.15 * coreScale);
+        ctx.lineTo(cx + r * 0.42 * coreScale, cy + r * 0.15 * coreScale);
+        ctx.stroke();
+
+        ctx.direction = 'ltr';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const eFontSize = Math.max(9, Math.round(r * 0.16 * coreScale));
+        ctx.font = `700 ${eFontSize}px sans-serif`;
+        ctx.fillText(engText.toUpperCase(), cx, cy + r * 0.34 * coreScale);
+        ctx.restore();
+      }
+    }
+
+    // Draw Watermark Mask ON TOP of Glass Card (with Clipping & Blend Modes)
+    function drawWatermarkMask(w, h, cardBox, isTransparent = false) {
+      if (!state.sealEnabled || state.sealOpacity <= 0) return;
+
+      const r = state.sealSize / 2;
+      const isCentered = Math.abs(state.sealNormX - 0.5) < 0.005 && Math.abs(state.sealNormY - 0.5) < 0.005;
+      const cx = isCentered
+        ? w / 2
+        : Math.max(r + 24, Math.min(w - r - 24, state.sealNormX * w));
+      const cy = isCentered
+        ? h / 2
+        : Math.max(r + 24, Math.min(h - r - 24, state.sealNormY * h));
+      sealBounds = { cx, cy, r };
+
+      ctx.save();
+
+      // Clip watermark cleanly inside the Glass Card rounded rectangle when enabled
+      if (!isTransparent && state.glassE
